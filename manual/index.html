@@ -1,0 +1,1022 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ふじもと歯科 マニュアル帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<script src="config.js"></script>
+<style>
+/* レイアウト: スマホ前提の1列アプリ。上に見出しバー、下に4つのタブ。PCでは中央に幅640pxで表示 */
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --sunk:#e8eeeb; --line:#d6e0dc;
+  --fg:#1c2a26; --muted:#5b6d67; --accent:#2a7a6c; --accent-ink:#ffffff; --accent-soft:#dbeee9;
+  --point:#8a5a00; --point-soft:#fff3d6; --done:#2f7d32; --done-soft:#e3f3e3; --danger:#b3261e; --danger-soft:#fbe5e3;
+  --f-head:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --r:14px; --nav-h:64px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#19221f; --sunk:#212c28; --line:#2f3d38;
+  --fg:#e4ece9; --muted:#9fb1ab; --accent:#62c4b1; --accent-ink:#0b1714; --accent-soft:#1e3832;
+  --point:#f1c062; --point-soft:#3a2e15; --done:#7fcf83; --done-soft:#1c3320; --danger:#ff8f86; --danger-soft:#3d1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#19221f; --sunk:#212c28; --line:#2f3d38;
+  --fg:#e4ece9; --muted:#9fb1ab; --accent:#62c4b1; --accent-ink:#0b1714; --accent-soft:#1e3832;
+  --point:#f1c062; --point-soft:#3a2e15; --done:#7fcf83; --done-soft:#1c3320; --danger:#ff8f86; --danger-soft:#3d1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:11}
+.top-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:56px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.top h1{flex:1;min-width:0;margin:0;font-family:var(--f-head);font-weight:800;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.2}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-width:40px;height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.iconbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+main{max-width:640px;margin:0 auto;padding-block:16px calc(var(--nav-h) + 32px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+main>*{min-width:0}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs button{border:0;background:none;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:var(--danger);color:#fff;font-size:11px;line-height:18px;text-align:center}
+
+h2.sec{margin:4px 0 -6px;font-family:var(--f-head);font-weight:700;font-size:1rem;color:var(--muted)}
+.search{position:relative}
+.search input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.cat .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.cat .ic svg{width:22px;height:22px}
+.cat b{font-family:var(--f-head);font-size:15px;line-height:1.35}
+.cat span{font-size:12px;color:var(--muted)}
+
+.list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.row:last-child{border-bottom:0}
+.row .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row .t{font-weight:700;line-height:1.45}
+.row .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
+.row .chev{flex:none;color:var(--muted)}
+.mark{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.mark.done{background:var(--done-soft);color:var(--done)}
+.mark.todo{background:var(--sunk);color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.pill.draft{background:var(--point-soft);color:var(--point)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+/* マニュアル詳細 */
+.doc{display:flex;flex-direction:column;gap:18px}
+.doc h2{margin:0;font-family:var(--f-head);font-weight:800;font-size:1.45rem;line-height:1.4;text-wrap:balance}
+.doc .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.box h3{margin:0;font-family:var(--f-head);font-size:1rem;color:var(--accent)}
+.box p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.box.warn{background:var(--danger-soft);border-color:transparent}
+.box.warn h3{color:var(--danger)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 56px;position:relative;display:flex;flex-direction:column;gap:8px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-head);font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.point{font-size:14px;background:var(--point-soft);color:var(--point);border-radius:8px;padding:6px 10px}
+.point::before{content:"ポイント　";font-weight:700}
+.media{display:grid;grid-template-columns:1fr;gap:8px}
+.media img{width:100%;max-width:100%;border-radius:10px;display:block;background:var(--sunk);cursor:zoom-in}
+.media .frame{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;background:var(--sunk)}
+.media .frame.pdf{aspect-ratio:3/4}
+.media iframe,.media video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.media .cap{font-size:12px;color:var(--muted);margin-top:-4px;overflow-wrap:anywhere}
+.linkcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--sunk);color:var(--fg);text-decoration:none;font-size:14px}
+.linkcard b{flex:none;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink)}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 16px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.done{background:var(--done);border-color:var(--done);color:#fff}
+.btn.ghost{background:none;border-color:transparent;color:var(--accent);padding-inline:6px}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:6px 12px;font-size:13px;border-radius:10px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.star{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:46px;height:46px;font-size:22px;line-height:1;color:var(--muted)}
+.star[aria-pressed="true"]{color:#e0a400;border-color:#e0a400}
+
+/* フォーム */
+.form{display:flex;flex-direction:column;gap:14px}
+.form label,.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+.form input[type=text],.form input[type=password],.form input[type=url],.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--surface);font-weight:400;color:var(--fg);font-size:16px}
+.form textarea{min-height:88px;resize:vertical;line-height:1.7}
+.hint{font-weight:400;font-size:12px;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface);font-weight:500;color:var(--fg);font-size:14px}
+.stepedit{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.stepedit .hd{display:flex;align-items:center;gap:6px;font-family:var(--f-head);font-weight:700;color:var(--accent)}
+.stepedit .hd span{flex:1}
+.att{display:flex;flex-direction:column;gap:6px}
+.att .it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--sunk);font-size:13px;min-width:0}
+.att .it span{flex:1;min-width:0;overflow-wrap:anywhere}
+.att .it.err{color:var(--danger)}
+.err{color:var(--danger);font-size:14px}
+
+/* 進み具合 */
+.prog{display:flex;flex-direction:column;gap:10px}
+.prog .line{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.prog .line div{display:flex;justify-content:space-between;gap:8px}
+.prog .line b{font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--done);border-radius:999px}
+.big{font-family:var(--f-head);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+
+.qa{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.qa .q{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.qa .a{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.qa .a::before{content:"回答　";font-weight:700;color:var(--accent)}
+.qa .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.term{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.term:last-child{border-bottom:0}
+.term .w{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.term .w b{font-size:17px}
+.term .w span{font-size:13px;color:var(--accent)}
+.term p{margin:0;font-size:14px;color:var(--muted);white-space:pre-wrap}
+
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,20,18,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.sheet h2{margin:0;font-family:var(--f-head);font-size:1.15rem}
+.viewer{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.viewer img{max-width:100%;max-height:100%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px)}
+.demo{font-size:12px;background:var(--point-soft);color:var(--point);border-radius:10px;padding:8px 12px}
+.loading{padding:48px 0;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.adminbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:var(--r);background:var(--sunk)}
+.qedit{margin-left:auto;flex:none}
+.steps li .qe{display:flex;justify-content:flex-end;margin-top:4px}
+.box .bh{display:flex;align-items:center;gap:8px}.box .bh h3{flex:1}
+.savebar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg,#fff) 30%)}
+.savebar .btn{flex:1}
+.drafty{padding:10px 12px;border-radius:var(--r);background:var(--point-soft);color:var(--point);display:flex;flex-direction:column;gap:8px}
+.ins{align-self:center}
+.dropz{border:2px dashed var(--line);border-radius:var(--r);padding:22px 12px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:center}
+.dropz.on{border-color:var(--accent);background:var(--sunk)}
+.arow{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.arow .nm{display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}.arow .nm b{flex:1;min-width:0}
+.arow select{width:100%}
+.arow .st{font-size:13px;color:var(--muted)}.arow .st.ok{color:var(--accent)}.arow .st.ng{color:var(--danger)}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="iconbtn" id="backBtn" type="button" hidden aria-label="もどる">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h1 id="title"><small>医療法人ふじもと歯科</small>マニュアル帳</h1>
+    <button class="iconbtn" id="adminBtn" type="button">管理</button>
+  </div>
+</header>
+
+<main id="main"><div class="loading">読み込んでいます…</div></main>
+
+<nav class="tabs" aria-label="メニュー">
+  <div class="in">
+    <button type="button" data-tab="manuals" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7h7M8 11h5"/></svg>マニュアル</button>
+    <button type="button" data-tab="terms">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M8 4v2M5.5 6c.5 3 2.5 5.5 5.5 7M10.5 6c-.5 3-3 6-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>用語集</button>
+    <button type="button" data-tab="questions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 2-2.2 3.2M12 16.5h.01"/></svg>質問箱 <span class="badge" id="qBadge" hidden></span></button>
+    <button type="button" data-tab="me">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>わたし</button>
+  </div>
+</nav>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ================= 設定 ================= */
+const CATEGORIES=["受付・会計","診療補助","滅菌・感染対策","器具・材料","開院・閉院","緊急時対応","その他"];
+const ROLES=["受付","歯科衛生士","歯科助手","歯科医師","全員"];
+const CAT_ICONS={
+ "受付・会計":'<path d="M3 10h18M5 10v9h14v-9M8 14h3M3 10l2-5h14l2 5"/>',
+ "診療補助":'<path d="M7 3c-2 0-3 2-3 4 0 3 1 5 2 8l1 6h2l1-5h4l1 5h2l1-6c1-3 2-5 2-8 0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/>',
+ "滅菌・感染対策":'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ "器具・材料":'<path d="M14 4l6 6M4 20l8-8M12 6l6 6-3 3-6-6zM4 20l3-1-2-2z"/>',
+ "開院・閉院":'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ "緊急時対応":'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+ "その他":'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>'
+};
+
+/* ================= 通信（Google Apps Script / デモ） ================= */
+const IS_GAS=!!(window.google&&google.script&&google.script.run);
+// GitHub Pages で使うときは config.js の MANUAL_API_URL に Google Apps Script のURLを書く
+const API_URL=(typeof window.MANUAL_API_URL==="string"&&/^https:\/\/script\.google\.com\//.test(window.MANUAL_API_URL))?window.MANUAL_API_URL:"";
+const IS_LIVE=IS_GAS||!!API_URL;
+async function api(fn,...args){
+  if(IS_GAS)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e&&e.message?e:new Error(String(e))))[fn](...args));
+  if(API_URL){
+    let r;
+    try{r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args}),redirect:"follow"})}
+    catch(e){throw new Error("通信できませんでした。電波のよいところでもう一度お試しください。")}
+    let j;try{j=await r.json()}catch(e){throw new Error("サーバーからの返事を読み取れませんでした。少し待ってからお試しください。")}
+    if(!j.ok)throw new Error(j.error||"うまくいきませんでした。");
+    return j.result;
+  }
+  return Demo[fn](...args);
+}
+const Demo=(()=>{
+  const id=()=>Math.random().toString(36).slice(2,12);
+  const now=new Date().toISOString(), old=new Date(Date.now()-86400000*20).toISOString();
+  const db={manuals:[
+    {id:"d1",title:"【見本】診療後の器具の洗浄と滅菌",category:"滅菌・感染対策",roles:["歯科助手","歯科衛生士"],tags:"オートクレーブ ハンドピース 洗浄",purpose:"使用済みの器具を安全に洗浄・滅菌し、院内感染を防ぎます。",prepare:"耐切創手袋、マスク、ゴーグル、ガウン、洗浄剤、超音波洗浄機、滅菌パック",steps:[{text:"防護具をすべて着けてから、器具をトレーごと洗浄室へ運ぶ",point:"",media:[]},{text:"鋭利な器具は先に分けておく",point:"素手で触らない",media:[]},{text:"超音波洗浄機にかける",point:"洗浄剤の濃度と時間は機械の表示どおり",media:[]},{text:"流水ですすぎ、よく乾かす",point:"",media:[]},{text:"滅菌パックに入れ、日付と担当者名を書く",point:"",media:[]},{text:"オートクレーブにかけ、終わったらインジケーターの色を確認する",point:"色が変わっていなければ使わずに報告",media:[]}],cautions:"ハンドピースは注油してから滅菌する。\nこれは見本です。実際の手順に合わせて書き換えてください。",media:[],published:true,updatedBy:"院長",updatedAt:now},
+    {id:"d2",title:"【見本】初診の患者さまの受付",category:"受付・会計",roles:["受付"],tags:"問診票 マイナ保険証",purpose:"初めて来院された方が安心して受診できるよう、受付の流れをそろえます。",prepare:"問診票、バインダー、ボールペン",steps:[{text:"笑顔であいさつし、「初めてのご来院ですね」とお声がけする",point:"",media:[]},{text:"マイナ保険証（または資格確認書）をお預かりし、資格確認をする",point:"",media:[]},{text:"問診票をお渡しし、書き方がわからないところはお手伝いする",point:"",media:[]},{text:"「お困りのこと」「持病・服用中のお薬」を必ず確認する",point:"血液をさらさらにするお薬は特に注意",media:[]},{text:"待ち時間の目安をお伝えする",point:"",media:[]}],cautions:"お名前や病状は、ほかの患者さまに聞こえない声の大きさでお話しする。\nこれは見本です。",media:[],published:true,updatedBy:"院長",updatedAt:old},
+    {id:"d3",title:"【見本】朝の開院準備",category:"開院・閉院",roles:["全員"],tags:"朝礼 ユニット 立ち上げ",purpose:"診療を時間どおりに始めるための準備です。",prepare:"",steps:[{text:"電気・空調・BGMをつける",point:"",media:[]},{text:"コンプレッサーとバキュームの電源を入れる",point:"",media:[]},{text:"各ユニットの給水ラインを2分間流す",point:"",media:[]},{text:"受付のパソコン・レセコンを立ち上げる",point:"",media:[]},{text:"当日の予約表を確認し、朝礼で共有する",point:"",media:[]}],cautions:"ユニットの異常音や水漏れに気づいたらすぐ報告する。\nこれは見本です。",media:[],published:true,updatedBy:"院長",updatedAt:old}],
+   terms:[{id:"t1",term:"タービン",reading:"たーびん",meaning:"歯を削るための高速回転の器具。エアーで回る。",group:"器具"},{id:"t2",term:"エキスカベーター",reading:"えきすか",meaning:"むし歯の軟らかい部分をかき出す手用器具。",group:"器具"},{id:"t3",term:"CR",reading:"しーあーる",meaning:"コンポジットレジン。歯の色をしたプラスチックのつめ物。",group:"材料"},{id:"t4",term:"SC",reading:"えすしー",meaning:"スケーリング。歯石を取ること。",group:"カルテ略語"}],
+   questions:[{id:"q1",createdAt:old,name:"受付A",manualId:"d2",text:"資格確認でエラーが出たときはどうしたらいいですか？",answer:"資格確認書や保険証があればそちらで確認し、なければ一度全額をお預かりします。詳しくは院長に相談してください。",answeredAt:old},{id:"q2",createdAt:now,name:"",manualId:"d1",text:"インジケーターの色が薄いときは使ってもいいですか？",answer:"",answeredAt:""}]};
+  const PW="demo";
+  const chk=pw=>{if(pw!==PW)throw new Error("管理パスワードが違います。（デモでは demo）")};
+  const up=(t,r)=>{const i=db[t].findIndex(x=>x.id===r.id);if(i>=0)db[t][i]=r;else db[t].push(r);return r};
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  return{
+    getAll:()=>clone({manuals:db.manuals.filter(m=>m.published!==false),terms:db.terms,questions:db.questions}),
+    getAllAdmin:pw=>{chk(pw);return clone(db)},
+    checkPassword:pw=>pw===PW,
+    askQuestion:q=>{if(!String(q.text||"").trim())throw new Error("質問を入力してください。");return up("questions",{id:id(),createdAt:new Date().toISOString(),name:q.name||"",manualId:q.manualId||"",text:q.text,answer:"",answeredAt:""})},
+    saveManual:(pw,m)=>{chk(pw);m=clone(m);m.id=m.id||id();m.updatedAt=new Date().toISOString();return up("manuals",m)},
+    deleteManual:(pw,i)=>{chk(pw);db.manuals=db.manuals.filter(x=>x.id!==i);return true},
+    saveTerm:(pw,t)=>{chk(pw);t=clone(t);t.id=t.id||id();return up("terms",t)},
+    deleteTerm:(pw,i)=>{chk(pw);db.terms=db.terms.filter(x=>x.id!==i);return true},
+    answerQuestion:(pw,i,a)=>{chk(pw);const q=db.questions.find(x=>x.id===i);q.answer=a;q.answeredAt=a?new Date().toISOString():"";return clone(q)},
+    deleteQuestion:(pw,i)=>{chk(pw);db.questions=db.questions.filter(x=>x.id!==i);return true},
+    importManuals:(pw,list)=>{chk(pw);const have=new Set(db.manuals.map(m=>String(m.title).trim()));const added=[],skipped=[];list.forEach(m=>{const t=String(m.title||"").trim();if(have.has(t)){skipped.push(t);return}have.add(t);const r=Object.assign(clone(m),{id:id(),updatedAt:new Date().toISOString()});db.manuals.push(r);added.push(clone(r))});return{added,skipped}},
+    uploadFile:(pw,f)=>{chk(pw);const k=f.mimeType.startsWith("image/")?"image":f.mimeType.startsWith("video/")?"video":"pdf";return{kind:k,fileId:"demo"+id(),name:f.name,dataUrl:"data:"+f.mimeType+";base64,"+f.base64}}
+  };
+})();
+
+/* ================= この端末だけの記録（ブックマーク・できた・メモ・名前） ================= */
+const Local={
+  get(k,d){try{const v=localStorage.getItem("mh_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("mh_"+k,JSON.stringify(v))}catch(e){}}
+};
+const Me={
+  bm:new Set(Local.get("bm",[])), done:Local.get("done",{}), memo:Local.get("memo",{}), name:Local.get("name",""), role:Local.get("role",""), seenQ:Local.get("seenQ",[]),
+  save(){Local.set("bm",[...this.bm]);Local.set("done",this.done);Local.set("memo",this.memo);Local.set("name",this.name);Local.set("role",this.role);Local.set("seenQ",this.seenQ)}
+};
+
+/* ================= 状態 ================= */
+const S={data:{manuals:[],terms:[],questions:[]},loaded:false,tab:"manuals",stack:[],q:"",role:Me.role||"",cat:"",termQ:"",termGroup:"",pw:"",admin:false};
+try{const p=sessionStorage.getItem("mh_pw");if(p){S.pw=p;S.admin=true}}catch(e){}
+
+/* ================= 小道具 ================= */
+const $=id=>document.getElementById(id);
+function el(tag,props,kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(const c of[].concat(kids||[]))if(c!=null&&c!==false)e.append(c);return e}
+function svg(paths,size){return el("span",{html:'<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>',style:"display:inline-flex"})}
+const CHEV='<path d="M9 18l6-6-6-6"/>';
+function fmtDate(iso){const d=new Date(iso);if(isNaN(d))return"";return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+function errText(e){return(e&&e.message)||"うまくいきませんでした。通信状態を確認してください。"}
+function norm(s){return String(s||"").toLowerCase().normalize("NFKC").replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
+function manualText(m){return[m.title,m.category,m.tags,m.purpose,m.prepare,m.cautions,...(m.steps||[]).map(s=>s.text+" "+(s.point||""))].join(" ")}
+function stepsCount(m){return(m.steps||[]).length}
+function isDone(m){return!!Me.done[m.id]}
+function byId(id){return S.data.manuals.find(m=>m.id===id)}
+function unansweredCount(){return S.data.questions.filter(q=>!q.answer).length}
+function newAnswersCount(){return S.data.questions.filter(q=>q.answer&&Me.seenQ.indexOf(q.id)<0&&myQ().indexOf(q.id)>=0).length}
+function myQ(){return Local.get("myQ",[])}
+
+/* ================= 画面遷移 ================= */
+function go(view,arg){S.stack.push({view,arg});render();window.scrollTo(0,0)}
+function back(force){const t=S.stack[S.stack.length-1];if(!force&&t&&t.view==="edit"&&S.dirty){openSheet([el("h2",{text:"編集をやめますか？"}),el("p",{text:"保存していない変更があります。入力した内容はこの端末に一時保存されているので、あとで「続きから」で戻せます。"}),el("div",{class:"actions"},[el("button",{type:"button",class:"btn primary",text:"編集にもどる",onclick:closeSheet}),el("button",{type:"button",class:"btn",text:"やめる",onclick:()=>{closeSheet();S.dirty=false;back(true)}})])]);return}S.dirty=false;S.stack.pop();render()}
+function setTab(t){S.dirty=false;S.tab=t;S.stack=[];render();window.scrollTo(0,0)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$("backBtn").addEventListener("click",back);
+$("adminBtn").addEventListener("click",()=>S.admin?adminMenu():loginSheet());
+$("viewer").addEventListener("click",()=>{$("viewer").hidden=true;$("viewerImg").removeAttribute("src")});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("viewer").hidden)$("viewer").click();else if(!$("modal").hidden)closeSheet()}});
+function openSheet(nodes){$("sheet").replaceChildren(...nodes);$("modal").hidden=false;const f=$("sheet").querySelector("input,textarea");if(f)setTimeout(()=>f.focus(),50)}
+function closeSheet(){$("modal").hidden=true;$("sheet").replaceChildren()}
+
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===S.tab?"page":"false"));
+  const top=S.stack[S.stack.length-1];
+  $("backBtn").hidden=!top;
+  $("adminBtn").className="iconbtn"+(S.admin?" on":"");$("adminBtn").textContent=S.admin?"管理中":"管理";
+  const n=S.admin?unansweredCount():newAnswersCount();$("qBadge").hidden=!n;$("qBadge").textContent=n;
+  const m=$("main");m.replaceChildren();
+  if(!S.loaded){m.append(el("div",{class:"loading",text:"読み込んでいます…"}));return}
+  if(!IS_LIVE&&!top&&S.tab==="manuals")m.append(el("div",{class:"demo",text:"これは見た目を確かめるためのデモです。入力した内容は保存されません。管理パスワードは demo です。"}));
+  let nodes;
+  if(top){nodes=({manual:viewManual,edit:viewEditor,list:viewList,term:viewTermEdit,import:viewImport,attach:viewAttach})[top.view](top.arg)}
+  else nodes=({manuals:viewHome,terms:viewTerms,questions:viewQuestions,me:viewMe})[S.tab]();
+  m.append(...[].concat(nodes));
+}
+
+/* ================= マニュアル：ホーム ================= */
+function visibleManuals(){
+  return S.data.manuals.filter(m=>!S.role||!(m.roles&&m.roles.length)||m.roles.includes(S.role)||m.roles.includes("全員"));
+}
+function viewHome(){
+  const out=[];
+  const inp=el("input",{type:"search",id:"q",placeholder:"ことばで探す（例：滅菌、問診票）","aria-label":"マニュアルを検索"});inp.value=S.q;
+  const results=el("div");
+  inp.addEventListener("input",()=>{S.q=inp.value;drawResults()});
+  out.push(el("div",{class:"search"},[svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),inp]));
+  const roleChips=el("div",{class:"chips",role:"group","aria-label":"職種でしぼる"});
+  [["","すべての職種"],...ROLES.filter(r=>r!=="全員").map(r=>[r,r])].forEach(([v,l])=>roleChips.append(el("button",{type:"button",class:"chip","aria-pressed":String(S.role===v),text:l,onclick:()=>{S.role=v;Me.role=v;Me.save();render()}})));
+  out.push(roleChips);
+  if(S.admin)out.push(el("button",{type:"button",class:"btn primary wide",text:"＋ 新しいマニュアルを作る",onclick:()=>go("edit",null)}),el("button",{type:"button",class:"btn wide",text:"マニュアルをまとめて取り込む（broccoliのデータもOK）",onclick:()=>go("import",null)}),el("button",{type:"button",class:"btn wide",text:"写真・動画を後から付ける",onclick:()=>go("attach",null)}));
+  out.push(results);
+  function drawResults(){
+    results.replaceChildren();
+    const ms=visibleManuals();
+    if(S.q.trim()){
+      const ws=norm(S.q).split(/\s+/).filter(Boolean);
+      const hit=ms.filter(m=>{const h=norm(manualText(m));return ws.every(w=>h.includes(w))});
+      results.append(el("h2",{class:"sec",text:hit.length+"件見つかりました"}),el("div",{style:"height:10px"}),manualList(hit,"見つかりませんでした。短いことばで探してみてください。"));
+      return;
+    }
+    const box=el("div",{style:"display:flex;flex-direction:column;gap:16px"});
+    const bms=ms.filter(m=>Me.bm.has(m.id));
+    if(bms.length)box.append(el("h2",{class:"sec",text:"ブックマーク"}),manualList(bms));
+    box.append(el("h2",{class:"sec",text:"分類から探す"}));
+    const cats=el("div",{class:"cats"});
+    const usedCats=CATEGORIES.concat([...new Set(ms.map(m=>m.category))].filter(c=>c&&!CATEGORIES.includes(c)));
+    usedCats.forEach(c=>{const list=ms.filter(m=>(m.category||"その他")===c);if(!list.length&&!S.admin)return;const d=list.filter(isDone).length;
+      cats.append(el("button",{type:"button",class:"cat",onclick:()=>go("list",c)},[el("div",{class:"ic"},svg(CAT_ICONS[c]||CAT_ICONS["その他"])),el("b",{text:c}),el("span",{text:list.length+"件"+(list.length?"・できた "+d:"")})]))});
+    box.append(cats);
+    const recent=[...ms].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0,5);
+    if(recent.length)box.append(el("h2",{class:"sec",text:"最近更新されたマニュアル"}),manualList(recent));
+    if(!ms.length)box.append(el("div",{class:"list"},el("div",{class:"empty",text:S.admin?"まだマニュアルがありません。上のボタンから最初の1件を作れます。":"まだマニュアルがありません。"})));
+    results.append(box);
+  }
+  drawResults();
+  return out;
+}
+function manualList(list,emptyText){
+  const box=el("div",{class:"list"});
+  if(!list.length){box.append(el("div",{class:"empty",text:emptyText||"この分類にはまだマニュアルがありません。"}));return box}
+  list.forEach(m=>{
+    const meta=el("div",{class:"meta"},[el("span",{text:m.category||"その他"}),el("span",{text:"手順 "+stepsCount(m)}),el("span",{text:"更新 "+fmtDate(m.updatedAt)})]);
+    if(m.published===false)meta.prepend(el("span",{class:"pill draft",text:"下書き"}));
+    box.append(el("button",{type:"button",class:"row",onclick:()=>go("manual",m.id)},[
+      el("span",{class:"mark "+(isDone(m)?"done":"todo"),text:isDone(m)?"✓":"",title:isDone(m)?"できた":"まだ"}),
+      el("span",{class:"main"},[el("span",{class:"t",text:(Me.bm.has(m.id)?"★ ":"")+m.title}),meta]),
+      el("span",{class:"chev"},svg(CHEV,18))]));
+  });
+  return box;
+}
+function viewList(cat){
+  const list=visibleManuals().filter(m=>(m.category||"その他")===cat).sort((a,b)=>String(a.title).localeCompare(String(b.title),"ja"));
+  return[el("h2",{class:"sec",text:cat}),manualList(list)];
+}
+
+/* ================= マニュアル：詳細 ================= */
+function mediaNodes(arr){
+  const box=el("div",{class:"media"});
+  (arr||[]).forEach(x=>{if(x.ref&&!x.fileId&&!x.dataUrl)return;
+    if(x.kind==="image"){const src=x.dataUrl||("https://drive.google.com/thumbnail?id="+encodeURIComponent(x.fileId)+"&sz=w1600");box.append(el("img",{src,alt:x.name||"写真",loading:"lazy",referrerpolicy:"no-referrer",onclick:()=>{$("viewerImg").src=src;$("viewer").hidden=false}}))}
+    else if(x.kind==="video"&&x.dataUrl){box.append(el("div",{class:"frame"},el("video",{src:x.dataUrl,controls:true,playsinline:true})))}
+    else if(x.kind==="youtube"){if(IS_LIVE)box.append(el("div",{class:"frame"},el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(x.videoId),allow:"fullscreen; picture-in-picture",allowfullscreen:true,title:x.name||"動画",loading:"lazy"})));else box.append(el("a",{class:"linkcard",href:"https://www.youtube.com/watch?v="+encodeURIComponent(x.videoId),target:"_blank",rel:"noopener"},[el("b",{text:"動画"}),el("span",{text:x.name||"YouTubeで見る"})]))}
+    else if(x.fileId&&!x.dataUrl){box.append(el("div",{class:"frame"+(x.kind==="pdf"?" pdf":"")},el("iframe",{src:"https://drive.google.com/file/d/"+encodeURIComponent(x.fileId)+"/preview",allow:"autoplay; fullscreen",allowfullscreen:true,title:x.name||"資料",loading:"lazy"})));box.append(el("a",{class:"linkcard",href:"https://drive.google.com/file/d/"+encodeURIComponent(x.fileId)+"/view",target:"_blank",rel:"noopener"},[el("b",{text:x.kind==="pdf"?"PDF":"動画"}),el("span",{text:(x.name||"資料")+"（大きな画面で開く）"})]))}
+    else if(x.dataUrl){box.append(el("div",{class:"linkcard"},[el("b",{text:"PDF"}),el("span",{text:x.name||"資料"})]))}
+    if(x.name&&x.kind==="image"&&!/^broccoli:/.test(x.name))box.append(el("div",{class:"cap",text:x.name}));
+  });
+  return box.childNodes.length?box:null;
+}
+function viewManual(id){
+  const m=byId(id);
+  if(!m)return[el("div",{class:"list"},el("div",{class:"empty",text:"このマニュアルは削除されたか、非公開になりました。"}))];
+  const roles=(m.roles||[]).join("・");
+  const meta=el("div",{class:"meta"},[el("span",{class:"pill",text:m.category||"その他"}),roles?el("span",{text:roles}):null,el("span",{text:"更新 "+fmtDate(m.updatedAt)+(m.updatedBy?"（"+m.updatedBy+"）":"")}),m.published===false?el("span",{class:"pill draft",text:"下書き（スタッフには見えません）"}):null]);
+  const star=el("button",{type:"button",class:"star","aria-pressed":String(Me.bm.has(m.id)),"aria-label":"ブックマーク",text:Me.bm.has(m.id)?"★":"☆",onclick:()=>{if(Me.bm.has(m.id))Me.bm.delete(m.id);else Me.bm.add(m.id);Me.save();star.setAttribute("aria-pressed",String(Me.bm.has(m.id)));star.textContent=Me.bm.has(m.id)?"★":"☆";toast(Me.bm.has(m.id)?"ブックマークしました":"ブックマークを外しました")}});
+  const doc=el("article",{class:"doc"},[
+    el("div",{style:"display:flex;gap:12px;align-items:flex-start"},[el("div",{style:"flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"},[el("h2",{text:m.title}),meta]),star])]);
+  const A=S.admin;
+  const qbtn=(label,fn)=>A?el("button",{type:"button",class:"btn ghost small qedit",text:"✎ "+label,onclick:fn}):null;
+  if(A)doc.append(el("div",{class:"adminbar"},[
+    el("button",{type:"button",class:"btn primary small",text:"✎ 全体を編集",onclick:()=>go("edit",m.id)}),
+    el("button",{type:"button",class:"btn small",text:"写真・動画を付ける",onclick:()=>go("attach",{id:m.id,step:-1})}),
+    el("button",{type:"button",class:"btn small",text:m.published===false?"公開する":"下書きにもどす",onclick:()=>quickSave(m,c=>{c.published=m.published===false},m.published===false?"公開しました":"下書きにしました")}),
+    el("button",{type:"button",class:"btn small",text:"複製して新しく作る",onclick:()=>go("edit",{copy:m.id})})]),
+    el("p",{class:"hint",style:"margin:0",text:"各項目の「✎ 直す」から、その場で1か所だけ修正できます。"}));
+  const field=(key,label,cls)=>{if(!m[key]&&!A)return;doc.append(el("div",{class:"box"+(cls?" "+cls:"")},[el("div",{class:"bh"},[el("h3",{text:label}),qbtn(m[key]?"直す":"追加",()=>quickField(m,key,label))]),m[key]?el("p",{text:m[key]}):el("p",{class:"hint",text:"（未入力）"})]))};
+  field("purpose","目的");field("prepare","準備するもの");
+  if(stepsCount(m)){
+    const ol=el("ol",{class:"steps"});
+    m.steps.forEach((s,i)=>ol.append(el("li",{},[el("p",{text:s.text}),s.point?el("div",{class:"point",text:s.point}):null,mediaNodes(s.media),A?el("div",{class:"qe"},qbtn("この手順を直す",()=>quickStep(m,i))):null])));
+    doc.append(el("h2",{class:"sec",text:"手順"}),ol);
+  }
+  if(A)doc.append(el("button",{type:"button",class:"btn small ins",text:"＋ 最後に手順を追加",onclick:()=>quickStep(m,(m.steps||[]).length)}));
+  field("cautions","注意点","warn");
+  const mm=mediaNodes(m.media);if(mm)doc.append(el("div",{class:"box"},[el("h3",{text:"資料・動画"}),mm]));
+  // できた・メモ・質問
+  const doneBtn=el("button",{type:"button",class:"btn wide "+(isDone(m)?"done":"primary"),text:isDone(m)?"✓ できるようになった（取り消す）":"このマニュアルの内容ができるようになった",onclick:()=>{if(isDone(m))delete Me.done[m.id];else Me.done[m.id]=new Date().toISOString();Me.save();render();toast(isDone(m)?"「できた」に記録しました":"記録を取り消しました")}});
+  const memo=el("textarea",{id:"memo",placeholder:"自分用のメモ（この端末にだけ保存されます）"});memo.value=Me.memo[m.id]||"";
+  memo.addEventListener("input",()=>{clearTimeout(memo.t);memo.t=setTimeout(()=>{if(memo.value.trim())Me.memo[m.id]=memo.value;else delete Me.memo[m.id];Me.save()},400)});
+  doc.append(doneBtn,el("div",{class:"form"},el("label",{},["自分用メモ",memo])),
+    el("button",{type:"button",class:"btn wide",text:"このマニュアルについて質問する",onclick:()=>askSheet(m.id)}));
+  if(S.admin){
+    const del=el("div",{class:"actions"});
+    const drawDel=(confirm)=>{del.replaceChildren(...(confirm?[el("span",{class:"err",text:"削除すると元に戻せません。"}),el("button",{type:"button",class:"btn danger small",text:"削除する",onclick:async()=>{try{await api("deleteManual",S.pw,m.id);S.data.manuals=S.data.manuals.filter(x=>x.id!==m.id);toast("削除しました");back()}catch(e){toast(errText(e))}}}),el("button",{type:"button",class:"btn small",text:"やめる",onclick:()=>drawDel(false)})]:[el("button",{type:"button",class:"btn primary",text:"編集する",onclick:()=>go("edit",m.id)}),el("button",{type:"button",class:"btn danger",text:"削除",onclick:()=>drawDel(true)})]))};
+    drawDel(false);doc.append(el("div",{class:"box"},[el("h3",{text:"管理者メニュー"}),del]));
+  }
+  return[doc];
+}
+
+/* ================= かんたん修正 ================= */
+async function quickSave(m,mutate,msg){
+  if(!S.pw){toast("管理者としてログインしてください");return false}
+  const c=JSON.parse(JSON.stringify(byId(m.id)||m));mutate(c);if(Me.name)c.updatedBy=Me.name;
+  try{const r=await api("saveManual",S.pw,c);const i=S.data.manuals.findIndex(x=>x.id===r.id);if(i>=0)S.data.manuals[i]=r;else S.data.manuals.push(r);toast(msg||"保存しました");render();return true}
+  catch(e){toast(errText(e));return false}
+}
+function quickField(m,key,label){
+  const t=el("textarea",{id:"qf",style:"min-height:140px"});t.value=m[key]||"";
+  const ok=el("button",{type:"button",class:"btn primary",text:"保存する",onclick:async()=>{ok.disabled=true;ok.textContent="保存しています…";if(await quickSave(m,c=>{c[key]=t.value.trim()}))closeSheet();else{ok.disabled=false;ok.textContent="保存する"}}});
+  openSheet([el("h2",{text:label+"を直す"}),el("p",{class:"hint",text:m.title}),el("div",{class:"form"},t),el("div",{class:"actions"},[ok,el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);
+}
+function quickStep(m,i){
+  const isNew=i>=(m.steps||[]).length;const s=isNew?{text:"",point:"",media:[]}:m.steps[i];
+  const media=JSON.parse(JSON.stringify(s.media||[]));
+  const t=el("textarea",{id:"qs",style:"min-height:140px",placeholder:"例：超音波洗浄機にかける"});t.value=s.text||"";
+  const p=el("input",{type:"text",id:"qp",placeholder:"例：洗浄剤の濃度は機械の表示どおり"});p.value=s.point||"";
+  const mbox=el("div",{class:"att"});
+  const drawM=()=>mbox.replaceChildren(...media.map((x,j)=>el("div",{class:"it"},[el("span",{text:({image:"写真",video:"動画",pdf:"PDF",youtube:"YouTube"}[x.kind]||"資料")+"："+(String(x.name||x.videoId||"").replace(/^broccoli:.*$/,"broccoliの写真"))}),el("button",{type:"button",class:"btn ghost small",text:"外す",onclick:()=>{media.splice(j,1);drawM()}})])));
+  drawM();
+  const ok=el("button",{type:"button",class:"btn primary",text:"保存する"});
+  const save=async(after)=>{ok.disabled=true;ok.textContent="保存しています…";
+    const done=await quickSave(m,c=>{c.steps=c.steps||[];const n={text:t.value.trim(),point:p.value.trim(),media};if(isNew)c.steps.push(n);else c.steps[i]=n},isNew?"手順を追加しました":"手順を直しました");
+    if(done){closeSheet();if(after)after()}else{ok.disabled=false;ok.textContent="保存する"}};
+  ok.addEventListener("click",()=>save());
+  const nodes=[el("h2",{text:isNew?"手順を追加":"手順 "+(i+1)+" を直す"}),el("p",{class:"hint",text:m.title}),
+    el("div",{class:"form"},[el("label",{},["手順",t]),el("label",{},["ポイント（任意）",p])]),
+    media.length?el("div",{class:"fld"},["付いている写真・動画",mbox]):null,
+    el("div",{class:"actions"},[ok,el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})]),
+    el("div",{class:"actions"},[
+      el("button",{type:"button",class:"btn small",text:"保存して写真・動画を付ける",onclick:()=>save(()=>go("attach",{id:m.id,step:isNew?(byId(m.id).steps.length-1):i}))}),
+      isNew?null:el("button",{type:"button",class:"btn small",text:"この下に手順を追加",onclick:()=>save(()=>quickInsert(m.id,i+1))}),
+      isNew?null:el("button",{type:"button",class:"btn danger small",text:"この手順を消す",onclick:async()=>{if(await quickSave(m,c=>{c.steps.splice(i,1)},"手順を消しました"))closeSheet()}})])];
+  openSheet(nodes);
+}
+function quickInsert(id,at){const m=byId(id);const t=el("textarea",{id:"qi",style:"min-height:120px"});const p=el("input",{type:"text",id:"qip"});
+  const ok=el("button",{type:"button",class:"btn primary",text:"追加する",onclick:async()=>{ok.disabled=true;if(await quickSave(m,c=>{c.steps.splice(at,0,{text:t.value.trim(),point:p.value.trim(),media:[]})},"手順を追加しました"))closeSheet();else ok.disabled=false}});
+  openSheet([el("h2",{text:"手順 "+(at+1)+" として追加"}),el("div",{class:"form"},[el("label",{},["手順",t]),el("label",{},["ポイント（任意）",p])]),el("div",{class:"actions"},[ok,el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);
+}
+
+/* ================= マニュアル：編集 ================= */
+function viewEditor(arg){
+  const copyOf=arg&&typeof arg==="object"&&arg.copy?byId(arg.copy):null;const id=copyOf?null:arg;
+  const src=id?byId(id):copyOf;
+  let m=src?JSON.parse(JSON.stringify(src)):{title:"",category:CATEGORIES[0],roles:["全員"],tags:"",purpose:"",prepare:"",steps:[{text:"",point:"",media:[]}],cautions:"",media:[],published:true,updatedBy:Me.name||""};
+  if(copyOf){delete m.id;m.title=m.title+"（コピー）";m.published=false}
+  const DKEY="edraft_"+(id||(copyOf?"copy_"+copyOf.id:"new"));
+  const saved=Local.get(DKEY,null);
+  S.dirty=false;
+  const top_=S.stack[S.stack.length-1];if(top_&&top_.restore){m=top_.restore;delete top_.restore;setTimeout(()=>{S.dirty=true},0)}
+  const markDirty=()=>{S.dirty=true;clearTimeout(markDirty.t);markDirty.t=setTimeout(()=>{try{const d=JSON.parse(JSON.stringify(m,(k,v)=>k==="_busy"||k==="_err"?undefined:v));Local.set(DKEY,{at:Date.now(),m:d})}catch(e){}},500)};
+  m.steps=m.steps&&m.steps.length?m.steps:[{text:"",point:"",media:[]}];m.media=m.media||[];
+  let busy=0;
+  const err=el("div",{class:"err",role:"alert"});
+  const f=el("form",{class:"form"});
+  f.addEventListener("input",markDirty);f.addEventListener("change",markDirty);
+  const inp=(label,key,ph,hint,area)=>{const i=el(area?"textarea":"input",area?{id:"e-"+key,placeholder:ph}:{type:"text",id:"e-"+key,placeholder:ph});i.value=m[key]||"";i.addEventListener("input",()=>m[key]=i.value);return el("label",{},[label,hint?el("span",{class:"hint",text:hint}):null,i])};
+  const cat=el("select",{id:"e-cat"},CATEGORIES.map(c=>el("option",{value:c,text:c,selected:c===m.category})));cat.addEventListener("change",()=>m.category=cat.value);
+  const roles=el("div",{class:"checks"},ROLES.map(r=>{const c=el("input",{type:"checkbox",checked:(m.roles||[]).includes(r)});c.addEventListener("change",()=>{m.roles=ROLES.filter((x,i)=>roles.querySelectorAll("input")[i].checked)});return el("label",{},[c,r])}));
+  const stepsBox=el("div",{style:"display:flex;flex-direction:column;gap:10px"});
+  const saveBtn=el("button",{type:"submit",class:"btn primary wide",text:"保存する"});
+  function setBusy(d){busy+=d;saveBtn.disabled=busy>0;saveBtn.textContent=busy>0?"アップロード中…":"保存する"}
+  function mediaEditor(arr){
+    const box=el("div",{class:"att"});
+    const draw=()=>{box.replaceChildren(...arr.map((x,i)=>el("div",{class:"it"+(x._err?" err":"")},[el("span",{text:(x._busy?"アップロード中… ":"")+({image:"写真",video:"動画",pdf:"PDF",youtube:"YouTube"}[x.kind]||"")+"："+(x._err||x.name||x.videoId||"")}),x._busy?null:el("button",{type:"button",class:"btn ghost small",text:"外す",onclick:()=>{arr.splice(i,1);draw()}})])))};
+    const file=el("input",{type:"file",accept:"image/*,video/*,application/pdf",multiple:true,hidden:true});
+    file.addEventListener("change",async()=>{for(const f0 of[...file.files]){const x={kind:"",name:f0.name,_busy:true};arr.push(x);draw();setBusy(1);
+      try{const fl=await shrinkImage(f0);if(fl.size>25*1024*1024)throw new Error("大きすぎます（25MBまで）。長い動画はYouTubeの限定公開をご利用ください。");const b64=await toBase64(fl);const r=await api("uploadFile",S.pw,{name:fl.name,mimeType:fl.type||"application/octet-stream",base64:b64});Object.assign(x,r);delete x._busy}
+      catch(e){x._busy=false;x._err=errText(e)}setBusy(-1);draw()}file.value=""});
+    const yt=()=>{const box2=el("div",{class:"form"});const u=el("input",{type:"url",id:"e-yt",placeholder:"https://youtu.be/…"});const nm=el("input",{type:"text",id:"e-ytn",placeholder:"表示名（例：洗浄の動画）"});const e2=el("div",{class:"err"});
+      openSheet([el("h2",{text:"YouTubeの動画を追加"}),el("p",{class:"hint",text:"YouTubeで「限定公開」にした動画のURLを貼ってください。長い動画におすすめです。"}),box2,e2,el("div",{class:"actions"},[el("button",{type:"button",class:"btn primary",text:"追加",onclick:()=>{const v=ytId(u.value);if(!v){e2.textContent="YouTubeのURLを確認してください。";return}arr.push({kind:"youtube",videoId:v,name:nm.value.trim()});closeSheet();draw()}}),el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);box2.append(el("label",{},["URL",u]),el("label",{},["表示名",nm]))};
+    draw();
+    return el("div",{style:"display:flex;flex-direction:column;gap:6px"},[box,el("div",{class:"actions"},[el("button",{type:"button",class:"btn small",text:"写真・動画・PDFを追加",onclick:()=>{if(!S.pw){toast("管理者としてログインしてください");return}file.click()}}),el("button",{type:"button",class:"btn small",text:"YouTubeを追加",onclick:yt}),file])]);
+  }
+  function drawSteps(){
+    if(drawSteps.ran)markDirty();drawSteps.ran=true;
+    stepsBox.replaceChildren();
+    m.steps.forEach((s,i)=>{
+      const t=el("textarea",{id:"e-step"+i,placeholder:"例：超音波洗浄機にかける"});t.value=s.text||"";t.addEventListener("input",()=>s.text=t.value);
+      const p=el("input",{type:"text",id:"e-point"+i,placeholder:"例：洗浄剤の濃度は機械の表示どおり"});p.value=s.point||"";p.addEventListener("input",()=>s.point=p.value);
+      s.media=s.media||[];
+      stepsBox.append(el("div",{class:"stepedit"},[
+        el("div",{class:"hd"},[el("span",{text:"手順 "+(i+1)}),
+          el("button",{type:"button",class:"btn ghost small",text:"↑","aria-label":"上へ",disabled:i===0,onclick:()=>{[m.steps[i-1],m.steps[i]]=[m.steps[i],m.steps[i-1]];drawSteps()}}),
+          el("button",{type:"button",class:"btn ghost small",text:"↓","aria-label":"下へ",disabled:i===m.steps.length-1,onclick:()=>{[m.steps[i+1],m.steps[i]]=[m.steps[i],m.steps[i+1]];drawSteps()}}),
+          el("button",{type:"button",class:"btn ghost small",text:"削除",onclick:()=>{m.steps.splice(i,1);if(!m.steps.length)m.steps.push({text:"",point:"",media:[]});drawSteps()}})]),
+        t,el("label",{class:"fld"},["ポイント（任意）",p]),mediaEditor(s.media),
+        el("button",{type:"button",class:"btn ghost small ins",text:"＋ この下に手順を入れる",onclick:()=>{m.steps.splice(i+1,0,{text:"",point:"",media:[]});markDirty();drawSteps();setTimeout(()=>$("e-step"+(i+1))?.focus(),0)}})]));
+    });
+  }
+  drawSteps();
+  const pub=el("div",{class:"checks"},[["公開する",true],["下書き（スタッフには見せない）",false]].map(([l,v])=>{const r=el("input",{type:"radio",name:"pub",checked:(m.published!==false)===v});r.addEventListener("change",()=>m.published=v);return el("label",{},[r,l])}));
+  const banner=(saved&&saved.m&&(!src||!src.updatedAt||saved.at>new Date(src.updatedAt).getTime()))?el("div",{class:"drafty"},[el("b",{text:"保存していない編集が残っています（"+fmtDate(new Date(saved.at).toISOString())+"）"}),el("div",{class:"actions"},[
+      el("button",{type:"button",class:"btn primary small",text:"続きから編集する",onclick:()=>{S.stack[S.stack.length-1].restore=saved.m;Local.set(DKEY,null);render()}}),
+      el("button",{type:"button",class:"btn small",text:"捨てる",onclick:()=>{Local.set(DKEY,null);banner.remove()}})])]):null;
+  f.append(
+    el("h2",{class:"sec",text:id?"マニュアルを編集":copyOf?"コピーして新しく作る":"新しいマニュアル"}),
+    banner,
+    inp("タイトル","title","例：診療後の器具の洗浄と滅菌"),
+    el("label",{},["分類",cat]),
+    el("div",{class:"fld"},["見てほしい職種",roles]),
+    inp("目的","purpose","何のための手順かを1〜2文で","",true),
+    inp("準備するもの（任意）","prepare","例：手袋、マスク、滅菌パック","",true),
+    el("div",{class:"fld"},["手順",el("span",{class:"hint",text:"1つの手順に1つの動作を書くと読みやすくなります。写真や動画は、その手順の下に付けられます。"})]),
+    stepsBox,
+    el("button",{type:"button",class:"btn wide",text:"＋ 手順を追加",onclick:()=>{m.steps.push({text:"",point:"",media:[]});drawSteps();setTimeout(()=>$("e-step"+(m.steps.length-1))?.focus(),0)}}),
+    inp("注意点（任意）","cautions","まちがえやすいこと、報告が必要なこと","",true),
+    el("div",{class:"fld"},["マニュアル全体の資料・動画（任意）",mediaEditor(m.media)]),
+    inp("検索用のことば（任意）","tags","例：オートクレーブ ハンドピース","スタッフが検索しそうな言葉を入れておくと見つかりやすくなります"),
+    inp("更新した人","updatedBy","例：院長"),
+    el("div",{class:"fld"},["公開",pub]),
+    el("p",{class:"hint",text:"患者さまのお名前・お顔・お口の中の写真など、個人がわかるものは載せないでください。"}),
+    err,el("div",{class:"savebar"},[saveBtn,el("button",{type:"button",class:"btn",text:"もどる",onclick:()=>back()})]));
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();if(busy)return;
+    if(!String(m.title).trim()){err.textContent="タイトルを入力してください。";$("e-title").focus();return}
+    const clean=a=>(a||[]).filter(x=>!x._err&&!x._busy&&(x.fileId||x.videoId||x.ref)).map(x=>{const y=Object.assign({},x);delete y._err;delete y._busy;return y});
+    const out=Object.assign({},m,{steps:m.steps.filter(s=>String(s.text).trim()||(s.media&&s.media.length)).map(s=>({text:s.text,point:s.point,media:clean(s.media)})),media:clean(m.media)});
+    if(out.updatedBy){Me.name=Me.name||out.updatedBy;Me.save()}
+    saveBtn.disabled=true;saveBtn.textContent="保存しています…";
+    try{const r=await api("saveManual",S.pw,out);
+      const i=S.data.manuals.findIndex(x=>x.id===r.id);if(i>=0)S.data.manuals[i]=r;else S.data.manuals.push(r);
+      Local.set(DKEY,null);S.dirty=false;
+      toast("保存しました");S.stack.pop();if(!id)S.stack.push({view:"manual",arg:r.id});render();window.scrollTo(0,0)}
+    catch(x){err.textContent=errText(x);saveBtn.disabled=false;saveBtn.textContent="保存する"}
+  });
+  return[f];
+}
+function ytId(u){u=String(u||"").trim();const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,20})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:"")}
+function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(new Error("ファイルを読み込めませんでした。"));r.readAsDataURL(file)})}
+async function shrinkImage(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<1.5*1024*1024)return file;
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return b?new File([b],file.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):file}catch(e){return file}
+}
+
+/* ================= 用語集 ================= */
+function viewTerms(){
+  const out=[];
+  const inp=el("input",{type:"search",id:"tq",placeholder:"用語・読み方で探す","aria-label":"用語を検索"});inp.value=S.termQ;
+  const listBox=el("div");
+  inp.addEventListener("input",()=>{S.termQ=inp.value;draw()});
+  out.push(el("p",{class:"hint",style:"margin:0",text:"器具・材料・カルテの略語など、当院での呼び方をまとめています。"}),el("div",{class:"search"},[svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),inp]));
+  const groups=[...new Set(S.data.terms.map(t=>t.group).filter(Boolean))];
+  if(groups.length){const ch=el("div",{class:"chips"});[["","すべて"],...groups.map(g=>[g,g])].forEach(([v,l])=>ch.append(el("button",{type:"button",class:"chip","aria-pressed":String(S.termGroup===v),text:l,onclick:()=>{S.termGroup=v;render()}})));out.push(ch)}
+  if(S.admin)out.push(el("button",{type:"button",class:"btn primary wide",text:"＋ 用語を追加",onclick:()=>go("term",null)}));
+  out.push(listBox);
+  function draw(){
+    const ws=norm(S.termQ).split(/\s+/).filter(Boolean);
+    const list=S.data.terms.filter(t=>(!S.termGroup||t.group===S.termGroup)&&ws.every(w=>norm([t.term,t.reading,t.meaning,t.group].join(" ")).includes(w))).sort((a,b)=>String(a.reading||a.term).localeCompare(String(b.reading||b.term),"ja"));
+    const box=el("div",{class:"list"});
+    if(!list.length)box.append(el("div",{class:"empty",text:S.data.terms.length?"見つかりませんでした。":"まだ用語が登録されていません。"}));
+    list.forEach(t=>box.append(el(S.admin?"button":"div",S.admin?{type:"button",class:"term row",style:"flex-direction:column;align-items:stretch",onclick:()=>go("term",t.id)}:{class:"term"},[el("div",{class:"w"},[el("b",{text:t.term}),t.reading?el("span",{text:t.reading}):null,t.group?el("span",{class:"pill",text:t.group}):null]),el("p",{text:t.meaning})])));
+    listBox.replaceChildren(box);
+  }
+  draw();
+  return out;
+}
+function viewTermEdit(id){
+  const t=id?Object.assign({},S.data.terms.find(x=>x.id===id)||{}):{term:"",reading:"",meaning:"",group:""};
+  const f=el("form",{class:"form"});const err=el("div",{class:"err",role:"alert"});
+  const fld=(l,k,ph,area)=>{const i=el(area?"textarea":"input",area?{id:"t-"+k,placeholder:ph}:{type:"text",id:"t-"+k,placeholder:ph});i.value=t[k]||"";i.addEventListener("input",()=>t[k]=i.value);return el("label",{},[l,i])};
+  const actions=el("div",{class:"actions"},[el("button",{type:"submit",class:"btn primary",text:"保存する"}),el("button",{type:"button",class:"btn",text:"もどる",onclick:back})]);
+  if(id)actions.append(el("button",{type:"button",class:"btn danger",text:"削除",onclick:async()=>{try{await api("deleteTerm",S.pw,id);S.data.terms=S.data.terms.filter(x=>x.id!==id);toast("削除しました");back()}catch(e){err.textContent=errText(e)}}}));
+  f.append(el("h2",{class:"sec",text:id?"用語を編集":"用語を追加"}),fld("用語","term","例：エキスカベーター"),fld("当院での読み方・呼び方","reading","例：えきすか"),fld("意味","meaning","やさしい言葉で説明",true),fld("グループ（任意）","group","例：器具、材料、カルテ略語"),err,actions);
+  f.addEventListener("submit",async e=>{e.preventDefault();if(!String(t.term).trim()){err.textContent="用語を入力してください。";return}
+    try{const r=await api("saveTerm",S.pw,t);const i=S.data.terms.findIndex(x=>x.id===r.id);if(i>=0)S.data.terms[i]=r;else S.data.terms.push(r);toast("保存しました");back()}catch(x){err.textContent=errText(x)}});
+  return[f];
+}
+
+/* ================= 質問箱 ================= */
+function askSheet(manualId){
+  const name=el("input",{type:"text",id:"a-name",placeholder:"例：受付 山田（空欄でもかまいません）"});name.value=Me.name||"";
+  const text=el("textarea",{id:"a-text",placeholder:"わからないこと、困っていることを書いてください"});
+  const sel=el("select",{id:"a-man"},[el("option",{value:"",text:"（特になし）"}),...S.data.manuals.map(m=>el("option",{value:m.id,text:m.title,selected:m.id===manualId}))]);
+  const err=el("div",{class:"err",role:"alert"});
+  const send=el("button",{type:"button",class:"btn primary",text:"送る",onclick:async()=>{
+    if(!text.value.trim()){err.textContent="質問を入力してください。";return}
+    send.disabled=true;
+    try{const r=await api("askQuestion",{name:name.value.trim(),text:text.value.trim(),manualId:sel.value});S.data.questions.push(r);const my=myQ();my.push(r.id);Local.set("myQ",my);if(name.value.trim()){Me.name=name.value.trim();Me.save()}closeSheet();toast("質問を送りました。回答は質問箱に表示されます");render()}
+    catch(e){err.textContent=errText(e);send.disabled=false}}});
+  openSheet([el("h2",{text:"質問する"}),el("div",{class:"form"},[el("label",{},["質問",text]),el("label",{},["関係するマニュアル",sel]),el("label",{},["お名前（任意）",name])]),el("p",{class:"hint",text:"質問と回答はスタッフ全員が見られます。患者さまのお名前は書かないでください。"}),err,el("div",{class:"actions"},[send,el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);
+}
+function viewQuestions(){
+  const out=[el("button",{type:"button",class:"btn primary wide",text:"＋ 質問する",onclick:()=>askSheet("")}),el("p",{class:"hint",style:"margin:0",text:"聞きにくいことも気軽にどうぞ。院長や先輩が回答します。みんなの質問と回答はここで読めます。"})];
+  const qs=[...S.data.questions].sort((a,b)=>(S.admin?((a.answer?1:0)-(b.answer?1:0)):0)||String(b.createdAt).localeCompare(String(a.createdAt)));
+  if(!qs.length)out.push(el("div",{class:"list"},el("div",{class:"empty",text:"まだ質問はありません。"})));
+  const mine=myQ();
+  qs.forEach(q=>{
+    const m=q.manualId?byId(q.manualId):null;
+    const card=el("div",{class:"qa"},[el("div",{class:"meta"},[el("span",{text:fmtDate(q.createdAt)}),q.name?el("span",{text:q.name}):null,mine.includes(q.id)?el("span",{class:"pill",text:"自分の質問"}):null,q.answer?null:el("span",{class:"pill draft",text:"回答待ち"})]),el("div",{class:"q",text:q.text}),
+      m?el("button",{type:"button",class:"btn ghost small",style:"align-self:flex-start",text:"関係するマニュアル：「"+m.title+"」",onclick:()=>go("manual",m.id)}):null,
+      q.answer?el("div",{class:"a",text:q.answer}):null]);
+    if(S.admin){
+      const a=el("textarea",{id:"ans-"+q.id,placeholder:"回答を書く"});a.value=q.answer||"";
+      const err=el("div",{class:"err"});
+      card.append(el("div",{class:"form"},a),err,el("div",{class:"actions"},[
+        el("button",{type:"button",class:"btn primary small",text:q.answer?"回答を直す":"回答する",onclick:async()=>{try{const r=await api("answerQuestion",S.pw,q.id,a.value.trim());Object.assign(q,r);toast("回答しました");render()}catch(e){err.textContent=errText(e)}}}),
+        el("button",{type:"button",class:"btn danger small",text:"質問を削除",onclick:async()=>{try{await api("deleteQuestion",S.pw,q.id);S.data.questions=S.data.questions.filter(x=>x.id!==q.id);toast("削除しました");render()}catch(e){err.textContent=errText(e)}}})]));
+    }
+    out.push(card);
+  });
+  // 見た印
+  const seen=new Set(Me.seenQ);qs.forEach(q=>{if(q.answer)seen.add(q.id)});Me.seenQ=[...seen];Me.save();
+  setTimeout(()=>{$("qBadge").hidden=S.admin?!unansweredCount():true},0);
+  return out;
+}
+
+/* ================= わたし ================= */
+function viewMe(){
+  const ms=visibleManuals();const done=ms.filter(isDone).length;
+  const out=[];
+  const name=el("input",{type:"text",id:"me-name",placeholder:"例：歯科助手 山田"});name.value=Me.name;name.addEventListener("change",()=>{Me.name=name.value.trim();Me.save();toast("保存しました")});
+  const role=el("select",{id:"me-role"},[el("option",{value:"",text:"（選ばない）"}),...ROLES.filter(r=>r!=="全員").map(r=>el("option",{value:r,text:r,selected:Me.role===r}))]);
+  role.addEventListener("change",()=>{Me.role=role.value;S.role=role.value;Me.save();toast("職種を保存しました")});
+  out.push(el("div",{class:"box"},[el("h3",{text:"わたしの情報"}),el("div",{class:"form"},[el("label",{},["名前（質問のときに使います）",name]),el("label",{},["職種（自分に関係するマニュアルだけを表示します）",role])]),el("p",{class:"hint",style:"margin:0",text:"このページの記録は、この端末（スマホ）の中にだけ保存されます。"})]));
+  const prog=el("div",{class:"prog"});
+  CATEGORIES.forEach(c=>{const l=ms.filter(m=>(m.category||"その他")===c);if(!l.length)return;const d=l.filter(isDone).length;
+    prog.append(el("div",{class:"line"},[el("div",{},[el("span",{text:c}),el("b",{text:d+" / "+l.length})]),el("div",{class:"bar",role:"img","aria-label":c+" "+d+"/"+l.length},el("i",{style:"width:"+(l.length?Math.round(d/l.length*100):0)+"%"}))]))});
+  out.push(el("div",{class:"box"},[el("h3",{text:"できるようになったこと"}),el("div",{style:"display:flex;align-items:baseline;gap:8px"},[el("span",{class:"big",text:done}),el("span",{text:"/ "+ms.length+" 件のマニュアル"})]),prog]));
+  const todo=ms.filter(m=>!isDone(m));
+  if(todo.length)out.push(el("h2",{class:"sec",text:"まだ「できた」になっていないマニュアル"}),manualList(todo.slice(0,8)));
+  const memos=ms.filter(m=>Me.memo[m.id]);
+  if(memos.length){out.push(el("h2",{class:"sec",text:"メモを書いたマニュアル"}));const box=el("div",{class:"list"});memos.forEach(m=>box.append(el("button",{type:"button",class:"row",onclick:()=>go("manual",m.id)},[el("span",{class:"main"},[el("span",{class:"t",text:m.title}),el("span",{class:"meta",text:String(Me.memo[m.id]).slice(0,60)})]),el("span",{class:"chev"},svg(CHEV,18))])));out.push(box)}
+  return out;
+}
+
+/* ================= 管理者 ================= */
+function loginSheet(){
+  const pw=el("input",{type:"password",id:"pw",placeholder:"管理パスワード",autocomplete:"current-password"});
+  const err=el("div",{class:"err",role:"alert"});
+  const ok=el("button",{type:"button",class:"btn primary",text:"ログイン",onclick:async()=>{
+    ok.disabled=true;try{if(await api("checkPassword",pw.value)){S.pw=pw.value;S.admin=true;try{sessionStorage.setItem("mh_pw",pw.value)}catch(e){}closeSheet();toast("管理者としてログインしました");await load(true)}else{err.textContent="パスワードが違います。"}}catch(e){err.textContent=errText(e)}ok.disabled=false}});
+  pw.addEventListener("keydown",e=>{if(e.key==="Enter")ok.click()});
+  openSheet([el("h2",{text:"管理者ログイン"}),el("p",{class:"hint",text:"マニュアルや用語の登録・編集、質問への回答ができるようになります。"+(IS_LIVE?"":"（デモのパスワードは demo）")}),el("div",{class:"form"},pw),err,el("div",{class:"actions"},[ok,el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);
+}
+function adminMenu(){
+  openSheet([el("h2",{text:"管理者メニュー"}),el("div",{class:"actions",style:"flex-direction:column"},[
+    el("button",{type:"button",class:"btn primary wide",text:"新しいマニュアルを作る",onclick:()=>{closeSheet();S.tab="manuals";S.stack=[];go("edit",null)}}),
+    el("button",{type:"button",class:"btn wide",text:"マニュアルをまとめて取り込む",onclick:()=>{closeSheet();S.tab="manuals";S.stack=[];go("import",null)}}),
+    el("button",{type:"button",class:"btn wide",text:"写真・動画を後から付ける",onclick:()=>{closeSheet();S.tab="manuals";S.stack=[];go("attach",null)}}),
+    el("button",{type:"button",class:"btn wide",text:"質問に回答する（回答待ち "+unansweredCount()+"件）",onclick:()=>{closeSheet();setTab("questions")}}),
+    el("button",{type:"button",class:"btn wide",text:"ログアウト",onclick:()=>{S.pw="";S.admin=false;try{sessionStorage.removeItem("mh_pw")}catch(e){}closeSheet();load(false);toast("ログアウトしました")}})])]);
+}
+
+
+/* ================= まとめて取り込み ================= */
+const IMPORT_SAMPLE=`### 診療後の器具の洗浄と滅菌
+分類: 滅菌・感染対策
+職種: 歯科助手, 歯科衛生士
+目的: 使用済みの器具を安全に洗浄・滅菌し、院内感染を防ぐ。
+準備: 手袋、マスク、ゴーグル、滅菌パック
+手順:
+1. 防護具を着けてから、器具をトレーごと洗浄室へ運ぶ
+2. 鋭利な器具は先に分けておく
+   ポイント: 素手で触らない
+3. 超音波洗浄機にかける
+注意点: ハンドピースは注油してから滅菌する。
+ことば: オートクレーブ ハンドピース
+
+### 次のマニュアルのタイトル
+分類: 受付・会計
+手順:
+1. …`;
+const KEYS={"分類":"category","カテゴリ":"category","カテゴリー":"category","職種":"roles","対象":"roles","目的":"purpose","準備":"prepare","準備するもの":"prepare","持ち物":"prepare","手順":"steps","注意点":"cautions","注意":"cautions","ことば":"tags","検索":"tags","タグ":"tags","キーワード":"tags","更新者":"updatedBy","作成者":"updatedBy"};
+function parseImport(text){
+  text=String(text||"").replace(/\r\n?/g,"\n").replace(/^﻿/,"");
+  const t=text.trim();
+  if(!t)return{items:[],errors:[]};
+  if(/^区分,マニュアル名/.test(t))return{items:fromBlockCsv(t).map(m=>normalizeImport(m)),errors:[]};
+  if(t[0]==="["||t[0]==="{"){
+    try{let arr=fromAnyJson(JSON.parse(t));
+      return{items:arr.map(m=>normalizeImport(m)),errors:[]}}
+    catch(e){return{items:[],errors:["JSONの形が正しくありません："+e.message]}}
+  }
+  const blocks=t.split(/\n(?=#{2,3}\s*\S)/).map(b=>b.trim()).filter(Boolean);
+  const items=[],errors=[];
+  blocks.forEach((b,bi)=>{
+    const lines=b.split("\n");
+    const head=lines.shift().replace(/^#{1,3}\s*/,"").trim();
+    if(!head){errors.push((bi+1)+"件目：タイトルがありません");return}
+    const m={title:head,category:"",roles:[],purpose:"",prepare:"",steps:[],cautions:"",tags:"",updatedBy:""};
+    let cur=null;
+    lines.forEach(raw=>{
+      const line=raw.replace(/\s+$/,"");
+      const km=line.match(/^\s*[【\[]?([^\s:：】\]]{1,8})[】\]]?\s*[:：]\s*(.*)$/);
+      if(km&&KEYS[km[1]]&&!/^\s{2,}/.test(raw)){
+        cur=KEYS[km[1]];const v=km[2].trim();
+        if(cur==="steps"){if(v)m.steps.push({text:v.replace(/^\d+[.．、)）]\s*/,""),point:"",media:[]})}
+        else if(cur==="roles")m.roles=v.split(/[、,，・\/\s]+/).filter(Boolean);
+        else m[cur]=v;
+        return;
+      }
+      if(cur==="steps"){
+        const pm=line.match(/^\s*(?:ポイント|コツ|point)\s*[:：]\s*(.*)$/i);
+        if(pm&&m.steps.length){m.steps[m.steps.length-1].point=(m.steps[m.steps.length-1].point?m.steps[m.steps.length-1].point+"\n":"")+pm[1].trim();return}
+        const sm=line.match(/^\s*(?:\d+|[①-⑳])\s*[.．、)）]?\s*(.+)$/)||line.match(/^\s*[・\-*]\s*(.+)$/);
+        if(sm){m.steps.push({text:sm[1].trim(),point:"",media:[]});return}
+        if(line.trim()&&m.steps.length){m.steps[m.steps.length-1].text+="\n"+line.trim();return}
+        return;
+      }
+      if(cur&&cur!=="roles"&&cur!=="category"&&line.trim()){m[cur]=(m[cur]?m[cur]+"\n":"")+line.trim();return}
+      if(!cur&&line.trim()){m.purpose=(m.purpose?m.purpose+"\n":"")+line.trim()}
+    });
+    items.push(normalizeImport(m));
+  });
+  return{items,errors};
+}
+/* broccoli（ToothTooth社）の書き出しデータを、このアプリの形に変換する */
+const B_CAT={"朝の準備":"開院・閉院","診療後の締め作業":"開院・閉院","消毒関係":"滅菌・感染対策","消毒・滅菌":"滅菌・感染対策","受付業務":"受付・会計","設備・機器":"器具・材料"};
+const B_MAN={1:"歯科衛生士マニュアル",2:"歯科助手・受付マニュアル",3:"歯科医師マニュアル",4:"接遇マニュアル",6:"その他のマニュアル"};
+function bCat(c,man){if(B_CAT[c])return B_CAT[c];if(/接遇|その他/.test(man))return"その他";return"診療補助"}
+function bRoles(man,c){if(/衛生士/.test(man))return["歯科衛生士"];if(/助手|受付/.test(man))return c==="受付業務"?["受付"]:(/朝の準備|締め作業/.test(c)?["受付","歯科助手"]:["歯科助手"]);if(/医師/.test(man))return["歯科医師"];return["全員"]}
+function bText(b){const v=b&&b.value;if(!v||typeof v!=="object"||Array.isArray(v))return"";const t=b.type;if(/^(text|callout|quotation|h2|h3)$/.test(t))return String(v.text||"");if(/^list/.test(t))return(v.list||[]).map(x=>"・"+(x.text||"")).join("\n");if(/^layout/.test(t))return[v.left,v.right].filter(x=>x&&x.text).map(x=>x.text).join("\n");return""}
+function blocksToManual(title,blocks,man,c,pub){
+  man=String(man||"");c=String(c||"");
+  const m={title:String(title||"").trim(),category:bCat(c,man),roles:bRoles(man,c),purpose:"",prepare:"",steps:[],cautions:"",tags:[c,man.replace("マニュアル","")].filter(Boolean).join(" "),updatedBy:"broccoliから移行",published:pub!==false};
+  const caut=[];let mode=null;
+  const isPrep=s=>/用意|準備/.test(s);
+  const hasH2=(blocks||[]).some(b=>b.type==="h2"&&!isPrep(bText(b)));
+  const last=()=>m.steps[m.steps.length-1];
+  const addPoint=s=>{const l=last();if(l)l.point=(l.point?l.point+"\n":"")+s;else caut.push(s)};
+  const addLines=(tx,append)=>tx.split("\n").forEach(raw=>{const l=raw.trim();if(!l)return;if(l[0]==="★"){addPoint(l.replace(/^★\s*/,""));return}
+    const mm=l.match(/^(?:\d+[.．、)）]|[①-⑳])\s*(.*)$/);
+    if(append&&last())last().text+="\n"+l;
+    else if(mm||!last())m.steps.push({text:mm?mm[1]:l,point:""});
+    else last().text+="\n"+l});
+  (blocks||[]).forEach(b=>{const t=b.type,tx=bText(b).trim();
+    if(/^(h1|link|space|hr|next_page|image|video|relation)$/.test(t))return;
+    if(t==="callout"){if(tx)caut.push(tx);return}
+    if((t==="h2"||t==="h3")&&isPrep(tx)){mode="prep";return}
+    if(t==="h2"){mode="step";m.steps.push({text:tx,point:""});return}
+    if(t==="h3"){if(mode==="prep")mode=null;if(hasH2&&last())last().text+="\n【"+tx+"】";else m.steps.push({text:tx,point:""});return}
+    if(!tx)return;
+    if(mode==="prep"&&/^1[.．]/.test(tx))mode=null;
+    if(mode==="prep"){m.prepare=(m.prepare?m.prepare+"\n":"")+tx;return}
+    if(!m.steps.length&&!m.purpose&&!/^(\d|・|★|＜)/.test(tx)&&/。$/.test(tx)&&tx.length<200){m.purpose=tx;return}
+    addLines(tx,hasH2&&mode==="step"&&!!last())});
+  m.cautions=caut.filter(Boolean).join("\n");
+  return m;
+}
+function fromAnyJson(d){
+  if(Array.isArray(d)){if(d.some(x=>x&&Array.isArray(x.blocks)))return d.map(x=>Array.isArray(x.blocks)?blocksToManual(x.title,x.blocks,x.manual,x.category,x.published):x);return d}
+  if(d&&Array.isArray(d.manuals))return d.manuals;
+  if(d&&typeof d==="object"){const vs=Object.values(d);if(vs.length&&vs.every(v=>v&&Array.isArray(v.blocks)))return vs.map(v=>blocksToManual(v.title,v.blocks,B_MAN[v.manual_type]||"",v.category||(v.manual_type==6?"消毒関係":"朝の準備")))}
+  return[d];
+}
+function parseCsv(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===","){row.push(f);f=""}else if(ch==="\n"){row.push(f);rows.push(row);row=[];f=""}else f+=ch}if(f||row.length){row.push(f);rows.push(row)}return rows}
+function fromBlockCsv(t){
+  const TY={"見出し1":"h1","見出し2":"h2","見出し3":"h3","テキスト":"text"};const g=new Map();
+  parseCsv(t).slice(1).filter(r=>r.length>=6).forEach(r=>{const k=r[2]+"|"+r[1];if(!g.has(k))g.set(k,{kubun:r[0],title:r[1].replace(/（新規作成）$/,""),blocks:[]});const ty=TY[r[4]];if(ty)g.get(k).blocks.push({type:ty,value:{text:r[5]}})});
+  return[...g.values()].map(x=>blocksToManual(x.title,x.blocks,x.kubun+"マニュアル",x.kubun==="その他"?"消毒関係":"朝の準備"));
+}
+const keepRefs=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.ref).map(x=>({kind:x.kind||"image",ref:String(x.ref),name:String(x.name||"broccoli:"+x.ref)}));
+function normalizeImport(m){
+  const cat=String(m.category||"").trim();
+  const roles=(Array.isArray(m.roles)?m.roles:String(m.roles||"").split(/[、,，・\/\s]+/)).map(r=>String(r).trim()).filter(Boolean);
+  return{title:String(m.title||"").trim(),category:CATEGORIES.includes(cat)?cat:(cat||"その他"),roles:roles.length?roles:["全員"],
+    purpose:String(m.purpose||""),prepare:String(m.prepare||""),cautions:String(m.cautions||""),tags:String(m.tags||""),updatedBy:String(m.updatedBy||Me.name||""),
+    steps:(Array.isArray(m.steps)?m.steps:[]).map(s=>typeof s==="string"?{text:s,point:"",media:[]}:{text:String(s.text||""),point:String(s.point||""),media:keepRefs(s.media)}).filter(s=>s.text.trim()),media:keepRefs(m.media),published:true};
+}
+function viewImport(){
+  const out=[];
+  const ta=el("textarea",{id:"imp-text",placeholder:IMPORT_SAMPLE,style:"min-height:260px;font-size:14px"});
+  const file=el("input",{type:"file",id:"imp-file",accept:".txt,.md,.json,.csv,text/plain,text/csv,application/json"});
+  const draft=el("input",{type:"checkbox",id:"imp-draft",checked:true});
+  const over=el("input",{type:"checkbox",id:"imp-over"});
+  const bulkRole=el("select",{id:"imp-role"},[el("option",{value:"",text:"読み取ったまま"}),...ROLES.map(r=>el("option",{value:r,text:r}))]);
+  const preview=el("div",{style:"display:flex;flex-direction:column;gap:8px"});
+  const err=el("div",{class:"err",role:"alert"});
+  const go_=el("button",{type:"button",class:"btn primary wide",text:"取り込む",disabled:true});
+  let parsed={items:[],errors:[]};
+  const sp=el("div",{style:"display:flex;flex-direction:column;gap:8px"});
+  function special(tx){
+    const t=String(tx||"").replace(/^﻿/,"").trim();if(t[0]!=="{")return false;
+    let d;try{d=JSON.parse(t)}catch(e){return false}
+    if(d&&d.kind==="fujimoto-media"&&d.files&&typeof d.files==="object"){showMedia2(d.files,d.part);return true}
+    if(d&&Array.isArray(d.terms)&&!d.manuals){showTerms(d.terms);return true}
+    return false;
+  }
+  function needLogin(){if(!S.pw){toast("管理者としてログインしてください");return true}return false}
+  function showTerms(list){
+    const have=new Set(S.data.terms.map(x=>String(x.term).trim()));
+    const todo=list.filter(x=>x&&String(x.term||"").trim()&&!have.has(String(x.term).trim()));
+    const msg=el("p",{text:"用語を"+list.length+"件読み取りました。"+(list.length-todo.length?"そのうち"+(list.length-todo.length)+"件は同じ用語がすでにあるため飛ばします。":"")});
+    const b=el("button",{type:"button",class:"btn primary wide",text:"用語を"+todo.length+"件追加する",disabled:!todo.length});
+    b.addEventListener("click",async()=>{if(needLogin())return;b.disabled=true;let n=0;
+      try{for(const x of todo){b.textContent="追加中… "+n+" / "+todo.length;const r=await api("saveTerm",S.pw,{term:String(x.term).trim(),reading:x.reading||"",meaning:x.meaning||"",group:x.group||""});S.data.terms.push(r);n++}
+        msg.textContent=n+"件の用語を追加しました。「用語」タブで確かめられます。";b.textContent="追加しました";toast(n+"件の用語を追加しました")}
+      catch(e){msg.textContent=errText(e)+"（"+n+"件までは追加済みです。同じファイルをもう一度選ぶと、残りを追加します）";b.disabled=false;b.textContent="続きを追加する"}});
+    sp.replaceChildren(el("div",{class:"box"},[el("h3",{text:"用語集の取り込み"}),msg,b]));
+  }
+  function showMedia2(files,part){
+    const pend=[];let total=0;
+    S.data.manuals.forEach(m=>{const lists=[m.media||[],...(m.steps||[]).map(s=>s.media||[])];const c=lists.reduce((a,l)=>a+l.filter(x=>x&&x.ref&&!x.fileId&&!x.dataUrl&&files[x.ref]).length,0);if(c){pend.push(m.id);total+=c}});
+    const msg=el("p",{text:"写真データを"+Object.keys(files).length+"枚分読み取りました。"+(part?"（"+part+"）":"")+"\nこのファイルで取り付けられるのは、"+pend.length+"件のマニュアルの"+total+"枚です。"+(total?"":"\n先にマニュアルを取り込んでから、このファイルを選んでください。すでに取り付けた写真は飛ばします。")});
+    const b=el("button",{type:"button",class:"btn primary wide",text:"写真を"+total+"枚取り付ける",disabled:!total});
+    b.addEventListener("click",async()=>{if(needLogin())return;b.disabled=true;let up=0;
+      try{for(const id of pend){const m0=S.data.manuals.find(x=>x.id===id);if(!m0)continue;const m=JSON.parse(JSON.stringify(m0));m.media=m.media||[];m.steps=m.steps||[];let changed=false;
+          for(const list of [m.media,...m.steps.map(s=>s.media=s.media||[])]){for(let k=0;k<list.length;k++){const x=list[k];const f=x&&x.ref&&!x.fileId&&!x.dataUrl&&files[x.ref];if(!f)continue;
+            b.textContent="取り付け中… "+up+" / "+total+"枚";
+            const r=await api("uploadFile",S.pw,{name:x.name,mimeType:f.t||"image/jpeg",base64:f.b});list[k]=Object.assign({},r,{name:x.name,ref:x.ref});changed=true;up++}}
+          if(changed){const r=await api("saveManual",S.pw,m);const i=S.data.manuals.findIndex(x=>x.id===r.id);if(i>=0)S.data.manuals[i]=r}}
+        msg.textContent=up+"枚の写真を取り付けました。"+(part?"残りの写真ファイルがあれば、続けて選んでください。":"");b.textContent="取り付けました";toast(up+"枚の写真を取り付けました")}
+      catch(e){msg.textContent=errText(e)+"（"+up+"枚までは取り付け済みです。同じファイルをもう一度選ぶと、続きから進みます）";b.disabled=false;b.textContent="続きを取り付ける"}});
+    sp.replaceChildren(el("div",{class:"box"},[el("h3",{text:"写真の取り付け"}),msg,b]));
+  }
+  function showMedia(items,part){
+    const by=new Map();items.forEach(x=>{if(!by.has(x.title))by.set(x.title,[]);by.get(x.title).push(x)});
+    const find=t=>S.data.manuals.find(m=>String(m.title).trim()===String(t).trim());
+    const missing=[...by.keys()].filter(t=>!find(t));
+    const msg=el("p",{text:"写真を"+items.length+"枚（"+by.size+"件のマニュアル分）読み取りました。"+(part?"（"+part+"）":"")+(missing.length?"\nまだ取り込んでいないマニュアルが"+missing.length+"件あるので、その写真は飛ばします。先にマニュアルを取り込んでください。":"")+"\nすでに付いている写真は付け直しません。途中で止まっても、同じファイルをもう一度選べば続きから進みます。"});
+    const b=el("button",{type:"button",class:"btn primary wide",text:"写真をマニュアルに取り付ける",disabled:by.size===missing.length});
+    b.addEventListener("click",async()=>{if(needLogin())return;b.disabled=true;let n=0,up=0,skip=0;
+      try{for(const [title,list] of by){const m0=find(title);if(!m0){n+=list.length;continue}
+          const m=JSON.parse(JSON.stringify(m0));m.steps=m.steps||[];m.media=m.media||[];let changed=false;
+          for(const it of list){n++;b.textContent="取り付け中… "+n+" / "+items.length+"枚";
+            const st=it.step>=0&&m.steps[it.step]?m.steps[it.step]:null;const target=st?(st.media=st.media||[]):m.media;
+            if(target.some(x=>x.name===it.name)){skip++;continue}
+            const r=await api("uploadFile",S.pw,{name:it.name,mimeType:it.mimeType||"image/jpeg",base64:it.base64});
+            target.push(Object.assign({},r,{name:it.name}));changed=true;up++}
+          if(changed){const r=await api("saveManual",S.pw,m);const i=S.data.manuals.findIndex(x=>x.id===r.id);if(i>=0)S.data.manuals[i]=r}}
+        msg.textContent=up+"枚の写真を取り付けました。"+(skip?skip+"枚はすでに付いていたので飛ばしました。":"")+(part?"\n別のファイルがある場合は、続けて選んでください。":"");b.textContent="取り付けました";toast(up+"枚の写真を取り付けました")}
+      catch(e){msg.textContent=errText(e)+"（"+up+"枚までは取り付け済みです。同じファイルをもう一度選ぶと、続きから進みます）";b.disabled=false;b.textContent="続きを取り付ける"}});
+    sp.replaceChildren(el("div",{class:"box"},[el("h3",{text:"写真の取り付け"}),msg,b]));
+  }
+  function update(){
+    parsed=parseImport(ta.value);
+    if(bulkRole.value)parsed.items.forEach(m=>m.roles=[bulkRole.value]);
+    const items=parsed.items;
+    const bad=items.filter(m=>!m.title||!m.steps.length);
+    const have=new Set(S.data.manuals.map(m=>String(m.title).trim()));
+    const dup=items.filter(m=>have.has(m.title));
+    preview.replaceChildren();
+    if(!items.length&&!parsed.errors.length){go_.disabled=true;return}
+    preview.append(el("div",{class:"box"},[el("h3",{text:"読み取り結果"}),
+      el("p",{text:items.length+"件のマニュアルを読み取りました。"+(dup.length?"\nそのうち"+dup.length+"件は同じタイトルがすでにあるため"+(over.checked?"上書きします（写真・動画は残します）。":"飛ばします。"):"")+(bad.length?"\n手順が読み取れなかったものが"+bad.length+"件あります（タイトルだけで登録されます）。":"")}),
+      ...parsed.errors.map(e=>el("p",{class:"err",text:e}))]));
+    const list=el("div",{class:"list"});
+    items.slice(0,300).forEach(m=>list.append(el("div",{class:"row"},[el("span",{class:"main"},[el("span",{class:"t",text:m.title||"（タイトルなし）"}),el("span",{class:"meta"},[el("span",{text:m.category}),el("span",{text:"手順 "+m.steps.length}),el("span",{text:m.roles.join("・")}),have.has(m.title)?el("span",{class:"pill draft",text:over.checked?"上書きする":"すでにあるので飛ばす"}):null,!m.steps.length?el("span",{class:"pill draft",text:"手順なし"}):null])])])));
+    preview.append(list);
+    go_.disabled=!items.filter(m=>m.title&&(over.checked||!have.has(m.title))).length;
+  }
+  ta.addEventListener("input",()=>{clearTimeout(ta.t);ta.t=setTimeout(update,300)});
+  over.addEventListener("change",update);bulkRole.addEventListener("change",update);
+  ta.addEventListener("dragover",e=>{e.preventDefault();ta.style.outline="3px dashed var(--accent)"});
+  ta.addEventListener("dragleave",()=>{ta.style.outline=""});
+  ta.addEventListener("drop",async e=>{e.preventDefault();ta.style.outline="";const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;try{const tx=await f.text();if(!special(tx)){sp.replaceChildren();ta.value=tx;update()}}catch(x){err.textContent="ファイルを読み込めませんでした。"}});
+  file.addEventListener("change",async()=>{const f=file.files[0];if(!f)return;try{const tx=await f.text();if(!special(tx)){sp.replaceChildren();ta.value=tx;update()}}catch(e){err.textContent="ファイルを読み込めませんでした。"}});
+  go_.addEventListener("click",async()=>{
+    const have=new Set(S.data.manuals.map(m=>String(m.title).trim()));
+    const todo=parsed.items.filter(m=>m.title&&!have.has(m.title)).map(m=>Object.assign({},m,{published:!draft.checked}));
+    const upd=over.checked?parsed.items.filter(m=>m.title&&have.has(m.title)):[];
+    if(!todo.length&&!upd.length)return;
+    go_.disabled=true;ta.disabled=true;err.textContent="";
+    let added=0,skipped=0;
+    try{
+      for(let i=0;i<todo.length;i+=40){
+        go_.textContent="取り込み中… "+Math.min(i,todo.length)+" / "+todo.length;
+        const r=await api("importManuals",S.pw,todo.slice(i,i+40));
+        r.added.forEach(m=>S.data.manuals.push(m));added+=r.added.length;skipped+=r.skipped.length;
+      }
+      let updated=0;
+      for(const m of upd){
+        go_.textContent="上書き中… "+updated+" / "+upd.length;
+        const ex=S.data.manuals.find(x=>String(x.title).trim()===m.title);if(!ex)continue;
+        const r=await api("saveManual",S.pw,Object.assign({},ex,{category:m.category,roles:m.roles,purpose:m.purpose,prepare:m.prepare,cautions:m.cautions,tags:m.tags,updatedBy:m.updatedBy||ex.updatedBy,steps:m.steps.map((s,i)=>Object.assign({},s,{media:(ex.steps&&ex.steps[i]&&ex.steps[i].media)||[]}))}));
+        const i=S.data.manuals.findIndex(x=>x.id===r.id);if(i>=0)S.data.manuals[i]=r;updated++;
+      }
+      if(updated)skipped=Math.max(0,skipped-updated);
+      toast(added+"件を取り込みました"+(updated?"・"+updated+"件を上書きしました":""));
+      preview.replaceChildren(el("div",{class:"box"},[el("h3",{text:"取り込みが終わりました"}),el("p",{text:added+"件を登録しました。"+(skipped?skipped+"件は同じタイトルがあったため飛ばしました。":"")+(draft.checked?"\n下書きとして登録したので、内容を確認してから各マニュアルの編集画面で「公開する」に切り替えてください。":"")})]));
+      ta.value="";go_.textContent="取り込む";ta.disabled=false;
+    }catch(e){err.textContent=errText(e)+"（"+added+"件までは登録済みです。もう一度押すと残りを取り込みます）";go_.textContent="取り込む";go_.disabled=false;ta.disabled=false}
+  });
+  out.push(el("h2",{class:"sec",text:"マニュアルをまとめて取り込む"}),
+    el("p",{class:"hint",style:"margin:0",text:"ファイルを選ぶか、下の枠にドラッグしてください。broccoliから書き出したデータ（.json / .csv）も、そのまま読み込んで自動で変換します。手で書く場合は「###」で始まる行が1件ごとのタイトルになります。"}),
+    el("div",{class:"form"},[el("label",{},["取り込む文章",ta]),el("label",{},["ファイルを選ぶ（.json / .csv / .txt）",file]),el("div",{class:"checks"},[el("label",{},[draft,"下書きとして取り込む（確認してから公開）"]),el("label",{},[over,"同じタイトルがあれば上書きする（写真・動画はそのまま残す）"])]),el("label",{},["職種をまとめて設定",bulkRole])]),
+    el("button",{type:"button",class:"btn small",style:"align-self:flex-start",text:"書式の見本を入れる",onclick:()=>{ta.value=IMPORT_SAMPLE;update()}}),
+    sp,preview,err,go_);
+  return out;
+}
+
+/* ================= 写真・動画を後から付ける ================= */
+const VIDEO_HINTS=[{"f":"IMG_0411.mov","t":"チェアーの準備","h":"フラッシングをする"},{"f":"IMG_0412.mov","t":"チェアーの準備","h":"フラッシングをする"},{"f":"IMG_0190","t":"チェアーの準備","h":"バキューム・排唾管に水を吸わせる"},{"f":"IMG_0198","t":"チェアーの準備","h":"青タオルでチェアーを拭く"},{"f":"IMG_0191","t":"チェアーの準備","h":"バキューム・排唾管をワッテで拭く"},{"f":"IMG_0193.mov","t":"DAC","h":"電源を入れる"},{"f":"IMG_0422.mov","t":"DAC","h":"滅菌する"},{"f":"IMG_0399.mov","t":"DAC","h":"滅菌後"},{"f":"IMG_0193.mov","t":"オートクレーブ","h":"電源を入れる"},{"f":"IMG_0394.mov","t":"オートクレーブ","h":"滅菌する"},{"f":"IMG_0395.mov","t":"エアーの元栓を開く","h":""},{"f":"IMG_0200","t":"印象材を浸ける液を作る","h":""},{"f":"IMG_0419.mov","t":"浸けた印象材を洗う","h":""},{"f":"IMG_0195","t":"消毒の準備","h":"血液分解剤の準備"},{"f":"IMG_0196","t":"消毒の準備","h":"超音波洗浄器の準備"},{"f":"IMG_0192","t":"コンプレッサー・換気扇の電源を入れる","h":""},{"f":"IMG_0329","t":"インジケーターの入れ物にポイックを入れる","h":""},{"f":"IMG_0089","t":"SPワッテを作る","h":""},{"f":"IMG_0317","t":"デンチャーブラシ立てにポイックを入れる","h":""},{"f":"IMG_0316","t":"レーザーの紙コップを交換する","h":""},{"f":"IMG_0057","t":"超音波セットを用意する","h":""},{"f":"IMG_0087","t":"ロールワッテ・ガーゼの補充","h":""},{"f":"IMG_0090","t":"各チェアーの準備","h":""},{"f":"IMG_0166","t":"各チェアーの準備","h":""},{"f":"IMG_0167","t":"各チェアーの準備","h":""},{"f":"IMG_0053","t":"寒天の電源を入れる","h":""},{"f":"IMG_0056","t":"超音波の水を入れる","h":""},{"f":"IMG_0268","t":"パノラマの電源を入れる","h":""},{"f":"IMG_0055","t":"ポイック1000ppmを温める","h":""},{"f":"その他_麻酔のセット","t":"コンポジットレジン充填","h":"麻酔薬のセット方法"},{"f":"IMG_1232","t":"Pcap/自費Pcap","h":"用意するもの"},{"f":"IMG_1226","t":"石膏練和","h":"使い方"},{"f":"IMG_0374","t":"In.FMC.FAC.CAD/CAM.ハイブリットSET","h":"用意するもの"},{"f":"IMG_1235","t":"根治(RCT)","h":"用意するもの"},{"f":"IMG_0302","t":"PD/FDBT","h":"用意するもの"},{"f":"IMG_0301","t":"PD/FDTF","h":"用意するもの"},{"f":"IMG_0300","t":"ジルコニアKP(自費)","h":"用意するもの"},{"f":"IMG_5729","t":"In.FMC.FAC.CAD/CAMKP(保険)","h":"アルジネート　使い方"},{"f":"IMG_5723","t":"根充(RCF)","h":""},{"f":"IMG_0147","t":"抜歯(EXT)","h":"用意するもの"},{"f":"IMG_1233","t":"CR充填","h":"用意するもの"},{"f":"IMG_1234","t":"CR充填","h":"Vリングがいる場合"},{"f":"IMG_5725","t":"スーパーボンド","h":"用意するもの"},{"f":"IMG_0376","t":"ジルコニアSET","h":"用意するもの"},{"f":"IMG_5724","t":"コア築造","h":"用意するもの"},{"f":"IMG_6928","t":"荷物入れの拭き掃除","h":""},{"f":"IMG_0980","t":"階段の掃き掃除","h":""},{"f":"IMG_1246","t":"診療室の床掃除","h":""},{"f":"IMG_1247","t":"診療室の床掃除","h":""},{"f":"IMG_6927","t":"診療室の床掃除","h":""},{"f":"IMG_0046","t":"トイレ掃除","h":""},{"f":"IMG_0041","t":"トイレ掃除","h":""},{"f":"IMG_0042","t":"トイレ掃除","h":""},{"f":"IMG_0045","t":"トイレ掃除","h":""},{"f":"セメント練和(粉・液タイプ)","t":"セメント","h":"粉・液タイプ"},{"f":"セメント練和(ペーストタイプ)","t":"セメント","h":"ペーストタイプ"},{"f":"その他_麻酔のセット","t":"In・Onの印象採得","h":"１. 局所麻酔（行う場合のみ）"},{"f":"IMG_0194","t":"DACの使用方法","h":"滅菌方法"},{"f":"IMG_1228","t":"DACの使用方法","h":"滅菌後の流れ"},{"f":"IMG_0086","t":"エアフローの片付け方","h":""},{"f":"IMG_0092","t":"治療後のチェアー片付け方","h":""},{"f":"IMG_2724","t":"ナイトガード/義歯/床矯正/アライナー洗浄方法","h":"用意するもの"},{"f":"IMG_0084","t":"ポイックの作り方/出来上がったポイックの入れ方","h":"作り方"},{"f":"IMG_0085","t":"ポイックの作り方/出来上がったポイックの入れ方","h":"出来上がったポイックの入れ方"},{"f":"IMG_0240","t":"基本セットの巻き方","h":""},{"f":"IMG_1227","t":"浸麻の片付け方","h":""},{"f":"IMG_1229","t":"滅菌のかけ方","h":""},{"f":"IMG_1223","t":"超音波かけたあと","h":""},{"f":"IMG_0093","t":"夜の締め作業","h":"スピットンの網　掃除"},{"f":"IMG_0094","t":"夜の締め作業","h":"スピットンの網　掃除"},{"f":"IMG_0086","t":"夜の締め作業","h":"エアーフローの片付け（使った時だけ）"},{"f":"IMG_0114","t":"夜の締め作業","h":"ポータブルスケーラーのオートクリーニング"},{"f":"IMG_8665","t":"夜の締め作業","h":"空気清浄機の電源OFF"},{"f":"IMG_0187","t":"夜の締め作業","h":"空気清浄機の電源OFF"},{"f":"IMG_0188","t":"夜の締め作業","h":"空気清浄機の電源OFF"},{"f":"IMG_0097","t":"夜の締め作業","h":"空気清浄機の電源OFF"},{"f":"IMG_0104","t":"夜の締め作業","h":"パノラマ電源OFF"},{"f":"IMG_0108","t":"夜の締め作業","h":"超音波の片付け"},{"f":"IMG_1225","t":"血液分解剤から超音波に器具を移す","h":""}];
+function baseName(n){return String(n||"").replace(/^.*[\\/]/,"").replace(/\.[^.]+$/,"").toLowerCase().trim()}
+function hintFor(name){const b=baseName(name);return VIDEO_HINTS.find(h=>baseName(h.f)===b)||null}
+function stepIndexFor(m,head){
+  if(!m||!head)return -1;const h=String(head).trim();const st=m.steps||[];
+  for(let i=0;i<st.length;i++){const ls=String(st[i].text||"").split(/\n/).map(x=>x.trim());if(ls.some(l=>l===h||l==="【"+h+"】"||l.replace(/^[■●・\d.．、\s]+/,"")===h))return i}
+  for(let i=0;i<st.length;i++)if(String(st[i].text||"").includes(h))return i;
+  return -1;
+}
+function viewAttach(pre){
+  const preId=pre&&typeof pre==="object"?pre.id:pre;const preStep=pre&&typeof pre==="object"&&pre.step!=null?pre.step:-1;
+  const LIMIT=25*1024*1024;
+  const rows=[];
+  const list=el("div",{style:"display:flex;flex-direction:column;gap:10px"});
+  const prog=el("div",{class:"hint",role:"status"});
+  const sorted=()=>S.data.manuals.slice().sort((a,b)=>String(a.title).localeCompare(String(b.title),"ja"));
+  const kindOf=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name)?"video":/^image\//.test(f.type)?"image":/pdf/.test(f.type)||/\.pdf$/i.test(f.name)?"pdf":"";
+  function addRow(r){
+    const h=r.file?hintFor(r.file.name):null;
+    if(h){const m=S.data.manuals.find(x=>String(x.title).trim()===h.t);if(m){r.manualId=m.id;r.step=h.h?stepIndexFor(m,h.h):-1;r.hint=true}else r.miss=h.t}
+    if(!r.manualId&&preId){r.manualId=preId;r.step=preStep}
+    if(r.step==null)r.step=-1;
+    if(r.file&&r.file.size>LIMIT&&!/^image\//.test(r.file.type)){r.state="ng";r.msg="25MBを超えているため付けられません。YouTubeに「限定公開」でアップして、下の「YouTubeのURLで追加」から付けてください。"}
+    rows.push(r);draw();
+  }
+  function stepSel(r){
+    const m=byId(r.manualId);const sel=el("select",{"aria-label":"付ける場所"});
+    sel.append(el("option",{value:"-1",text:"マニュアル全体（いちばん下の「資料・動画」）",selected:r.step===-1}));
+    (m&&m.steps||[]).forEach((s,i)=>sel.append(el("option",{value:String(i),text:"手順"+(i+1)+"："+String(s.text||"").replace(/\s+/g," ").slice(0,28),selected:r.step===i})));
+    sel.addEventListener("change",()=>r.step=Number(sel.value));sel.disabled=!m||r.state==="ok"||r.state==="busy";return sel;
+  }
+  function draw(){
+    list.replaceChildren(...rows.map((r,idx)=>{
+      const msel=el("select",{"aria-label":"付けるマニュアル"},[el("option",{value:"",text:"── マニュアルを選ぶ ──"}),...sorted().map(m=>el("option",{value:m.id,text:m.title+(m.published===false?"（下書き）":""),selected:m.id===r.manualId}))]);
+      msel.disabled=r.state==="ok"||r.state==="busy";
+      msel.addEventListener("change",()=>{r.manualId=msel.value;r.step=-1;r.hint=false;draw()});
+      const nm=r.file?r.file.name:(r.yt.name||"YouTube動画");
+      const size=r.file?(r.file.size/1024/1024).toFixed(1)+"MB":"YouTube";
+      return el("div",{class:"arow"},[
+        el("div",{class:"nm"},[el("b",{text:({video:"🎬 ",image:"🖼 ",pdf:"📄 "}[r.file?kindOf(r.file):"video"]||"")+nm}),el("span",{class:"hint",text:size}),
+          r.state==="ok"||r.state==="busy"?null:el("button",{type:"button",class:"btn ghost small",text:"外す",onclick:()=>{rows.splice(idx,1);draw()}})]),
+        r.hint?el("span",{class:"pill",text:"broccoliの元動画と一致したので自動で選びました"}):null,
+        r.miss?el("span",{class:"hint",text:"broccoliでは「"+r.miss+"」に付いていた動画です（そのマニュアルはアプリにありません）。付け先を選んでください。"}):null,
+        msel,stepSel(r),
+        r.msg?el("div",{class:"st "+(r.state||""),text:r.msg}):null,
+        r.state==="ok"&&r.manualId?el("button",{type:"button",class:"btn small",text:"付けたマニュアルを見る",onclick:()=>go("manual",r.manualId)}):null]);
+    }));
+    const n=rows.filter(r=>!r.state||r.state==="err").length;
+    goBtn.disabled=!n;goBtn.textContent=n?n+"件をアップロードして付ける":"アップロードして付ける";
+  }
+  const file=el("input",{type:"file",accept:"video/*,image/*,application/pdf,.mov,.mp4",multiple:true,hidden:true});
+  file.addEventListener("change",()=>{[...file.files].forEach(f=>addRow({file:f}));file.value=""});
+  const dz=el("div",{class:"dropz"},[el("span",{text:"ここに動画・写真・PDFをドラッグ"}),el("span",{class:"hint",text:"または"}),
+    el("button",{type:"button",class:"btn primary",text:"ファイルを選ぶ（複数OK）",onclick:()=>file.click()}),file]);
+  dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("on")});
+  dz.addEventListener("dragleave",()=>dz.classList.remove("on"));
+  dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");[...(e.dataTransfer&&e.dataTransfer.files||[])].forEach(f=>addRow({file:f}))});
+  const ytBtn=el("button",{type:"button",class:"btn wide",text:"YouTubeのURLで追加（長い動画向け）",onclick:()=>{
+    const u=el("input",{type:"url",id:"at-yt",placeholder:"https://youtu.be/…"});const nm=el("input",{type:"text",id:"at-ytn",placeholder:"表示名（例：IMG_0411 フラッシング）"});const e2=el("div",{class:"err"});
+    openSheet([el("h2",{text:"YouTubeの動画を追加"}),el("p",{class:"hint",text:"YouTubeで「限定公開」にした動画のURLを貼ってください。表示名に元のファイル名（IMG_0411など）を入れると、付け先を自動で選びます。"}),el("div",{class:"form"},[el("label",{},["URL",u]),el("label",{},["表示名",nm])]),e2,
+      el("div",{class:"actions"},[el("button",{type:"button",class:"btn primary",text:"追加",onclick:()=>{const v=ytId(u.value);if(!v){e2.textContent="YouTubeのURLを確認してください。";return}closeSheet();const r={yt:{kind:"youtube",videoId:v,name:nm.value.trim()}};const h=hintFor((nm.value.match(/IMG_\d+/i)||[""])[0]);if(h)r.file=null;addRow(r);if(h&&!r.manualId){const m=S.data.manuals.find(x=>String(x.title).trim()===h.t);if(m){r.manualId=m.id;r.step=h.h?stepIndexFor(m,h.h):-1;r.hint=true;draw()}}}}),el("button",{type:"button",class:"btn",text:"やめる",onclick:closeSheet})])]);
+  }});
+  const goBtn=el("button",{type:"button",class:"btn primary wide",text:"アップロードして付ける",disabled:true});
+  goBtn.addEventListener("click",async()=>{
+    if(!S.pw){toast("管理者としてログインしてください");return}
+    const todo=rows.filter(r=>!r.state||r.state==="err");
+    const noTarget=todo.filter(r=>!r.manualId);if(noTarget.length){toast("付けるマニュアルを選んでいない行があります");return}
+    goBtn.disabled=true;let ok=0,ng=0;
+    for(let k=0;k<todo.length;k++){const r=todo[k];r.state="busy";r.msg="アップロードしています…";draw();prog.textContent=(k+1)+" / "+todo.length+" 件目";
+      try{let item;
+        if(r.file){const fl=await shrinkImage(r.file);if(fl.size>LIMIT)throw new Error("25MBを超えています。YouTubeの限定公開をご利用ください。");
+          const b64=await toBase64(fl);const res=await api("uploadFile",S.pw,{name:fl.name,mimeType:fl.type||(/\.mov$/i.test(fl.name)?"video/quicktime":"application/octet-stream"),base64:b64});item=Object.assign({},res);if(!item.name)item.name=fl.name}
+        else item=Object.assign({},r.yt);
+        const cur=byId(r.manualId);if(!cur)throw new Error("マニュアルが見つかりません。");
+        const c=JSON.parse(JSON.stringify(cur));
+        if(r.step>=0&&c.steps&&c.steps[r.step]){c.steps[r.step].media=c.steps[r.step].media||[];c.steps[r.step].media.push(item)}else{c.media=c.media||[];c.media.push(item)}
+        if(Me.name)c.updatedBy=Me.name;
+        const saved=await api("saveManual",S.pw,c);const i=S.data.manuals.findIndex(x=>x.id===saved.id);if(i>=0)S.data.manuals[i]=saved;
+        r.state="ok";r.msg="✓ 「"+saved.title+"」の"+(r.step>=0?"手順"+(r.step+1):"資料・動画")+"に付けました";ok++}
+      catch(e){r.state="err";r.msg=errText(e);ng++}
+      draw()}
+    prog.textContent="完了：付けた "+ok+"件"+(ng?"／うまくいかなかった "+ng+"件（もう一度押すとやり直せます）":"");draw();
+  });
+  const pm=preId?byId(preId):null;
+  return[el("h2",{class:"sec",text:"写真・動画を後から付ける"}),
+    el("p",{class:"hint",style:"margin:0",text:(pm?"「"+pm.title+"」に付けます。":"")+"ファイルを選んだら、行ごとに「どのマニュアルの、どの手順に付けるか」を選んでから、下のボタンを押してください。broccoliにあった動画の元ファイル（IMG_0411.movなど）は、ファイル名から付け先を自動で選びます。動画は1本25MBまで。長い動画はYouTubeの限定公開がおすすめです。"}),
+    dz,ytBtn,list,prog,goBtn,
+    el("p",{class:"hint",text:"患者さまのお顔やお名前がわかる写真・動画は載せないでください。"})];
+}
+
+/* ================= 起動 ================= */
+async function load(admin){
+  try{S.data=admin&&S.pw?await api("getAllAdmin",S.pw):await api("getAll");S.loaded=true;render()}
+  catch(e){if(admin){S.admin=false;S.pw="";try{sessionStorage.removeItem("mh_pw")}catch(x){}return load(false)}S.loaded=true;$("main").replaceChildren(el("div",{class:"list"},el("div",{class:"empty",text:"読み込めませんでした。電波のよいところでページを開き直してください。"})))}
+}
+render();load(S.admin);
+</script>
+
+</body></html>
